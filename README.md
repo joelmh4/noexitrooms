@@ -85,9 +85,29 @@ El frontend nunca habla con la base de datos: todo pasa por la API, que comprueb
 - [Permisos por rol](docs/permisos.md)
 - [Casos de prueba](docs/casos-de-prueba.md) y [capturas](docs/capturas/)
 - [Modelo de datos](docs/05_Modelo_ER.html) y [datos de ejemplo](backend/bbdd/datos.js)
-- [Wireframes](docs/04_Wireframes.html) y [guía de estilo](docs/03_Guia_de_estilo.html)
+- [Ficha inicial](docs/01_Ficha_inicial.md) y [mapa de páginas](docs/02_Mapa_de_paginas.md)
 - [Despliegue paso a paso](docs/despliegue.md)
 - API: Swagger en `/api/docs`, generado con swagger-jsdoc a partir de los comentarios de [`backend/routes/`](backend/routes)
+
+## Diseño: wireframes, sitemap y mockup
+
+Antes de programar diseñamos la web en tres pasos:
+
+| Paso | Qué es | Dónde está |
+| --- | --- | --- |
+| Wireframes | Estructura de las 8 pantallas principales en escritorio y móvil, en gris y sin imágenes | [docs/04_Wireframes.html](docs/04_Wireframes.html) |
+| Sitemap | Las 21 páginas de la web agrupadas por zona y por rol | [docs/08_Sitemap.html](docs/08_Sitemap.html) |
+| Mockup | Prototipo en Figma con 20 pantallas de escritorio y 4 de móvil, con los colores, tipografías e iconos de la guía de estilo | [Figma](https://www.figma.com/design/KMjiwZVX7LLPB0L0iYyEdL) y [guía de estilo](docs/03_Guia_de_estilo.html) |
+
+![Sitemap](docs/extras/sitemap.png)
+
+![Wireframes](docs/extras/wireframes.png)
+
+![Modelo de datos](docs/extras/modelo-datos.png)
+
+## Uso de IA
+
+Hemos usado herramientas de inteligencia artificial como ayuda durante el proyecto (dudas, revisar código y documentación) y para generar las imágenes de las salas y de las páginas. Los textos que usamos para las imágenes están en [docs/07_Prompts_imagenes.html](docs/07_Prompts_imagenes.html).
 
 ## Seguridad
 

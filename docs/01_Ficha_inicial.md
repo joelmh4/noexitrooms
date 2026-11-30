@@ -56,7 +56,7 @@ Roles: el **cliente** abre tickets y responde a los suyos; el **agente** es el g
 - **Base de datos:** MongoDB alojado en MongoDB Atlas. Desde Express se accede con Mongoose (esquemas con validaciones y referencias entre colecciones con `ref` y `populate`). Las colecciones y los datos de ejemplo se crean con `npm run carga` (`backend/bbdd/carga-inicial.js`).
 - **Control de versiones:** Git y GitHub, con carpetas `frontend/` y `backend/` separadas y secretos en variables de entorno.
 
-*Nota: en clase se ha visto React + Vite, pero para la web hemos preferido HTML, CSS y JavaScript sin framework, que el enunciado admite y que podemos explicar línea a línea en la defensa. El backend de los ejemplos de clase es json-server, que sirve para practicar pero no cumple el enunciado (hace falta una base de datos real, contraseñas con hash y permisos en el servidor). Por eso el backend sigue el ejemplo de clase de la app de coches (Express, JWT, bcrypt y Swagger con swagger-jsdoc), y la base de datos y los modelos siguen el ejemplo de clase de la API de películas (MongoDB con Mongoose).*
+*Nota: en clase se ha visto React + Vite, pero para la web hemos preferido HTML, CSS y JavaScript sin framework, que el enunciado admite y que podemos explicar línea a línea en la defensa. El backend sigue el ejemplo de clase de la app de coches (Express, MongoDB con Mongoose, JWT, bcrypt y Swagger con swagger-jsdoc).*
 
 ## Reparto de responsabilidades
 

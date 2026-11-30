@@ -50,12 +50,13 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 <header>
   <span class="eyebrow">Paso 5 · Semana 2 · Diseño técnico</span>
   <h1>Modelo de datos NoExitRooms</h1>
-  <p>Diagrama entidad-relación de la base de datos MySQL, con lo que guarda cada tabla y por qué. El script SQL con las tablas y los datos de ejemplo está probado y se ejecuta sin errores.</p>
-  <div class="facts"><span class="fact">7 tablas</span><span class="fact">6 obligatorias + 1 de mejora</span><span class="fact">11 claves foráneas</span><span class="fact">Datos de ejemplo para los 3 roles</span></div>
+  <p>Diagrama de la base de datos MongoDB (alojada en MongoDB Atlas), con lo que guarda cada colección y cómo se relacionan. Los modelos están en <code>backend/model/</code> y se hacen con Mongoose, como en el ejemplo de clase de la app de coches.</p>
+  <div class="facts"><span class="fact">7 colecciones</span><span class="fact">6 obligatorias + 1 de mejora</span><span class="fact">11 referencias (ref)</span><span class="fact">Datos de ejemplo para los 3 roles</span></div>
 </header>
 
 <section>
-  <h2>Diagrama entidad-relación</h2>
+  <h2>Diagrama de colecciones y referencias</h2>
+  <p>MongoDB no tiene claves foráneas. Igual que la venta del ejemplo de clase guarda el coche y el usuario con <code>ref</code>, aquí cada documento guarda el id del documento relacionado y con <code>populate</code> la API trae sus datos (es el JOIN de Mongoose).</p>
   <div class="diagram">
 <pre class="mermaid">
 erDiagram
@@ -70,136 +71,136 @@ erDiagram
   usuarios ||--o{ historial_estados : cambia
   usuarios ||--o{ reservas : reserva
   salas ||--o{ reservas : "se reserva en"
-
   usuarios {
-    int id PK
-    varchar nombre
-    varchar email UK
-    varchar hash_contrasena
-    enum rol "cliente | agente | admin"
-    bool activo
-    datetime creado_en
+    Number _id PK
+    String name
+    String email UK
+    String password "hash bcrypt, select false"
+    String role "cliente | agente | admin"
+    Boolean is_active
+    Date created_at
   }
   salas {
-    int id PK
-    varchar nombre UK
-    varchar slug UK
-    varchar tematica
-    tinyint dificultad "1 a 5"
-    smallint duracion_min
-    tinyint jugadores_min
-    tinyint jugadores_max
-    decimal precio_persona
-    text descripcion
-    varchar lema
-    tinyint edad_minima
-    text pruebas
-    bool activa
+    Number _id PK
+    String name UK
+    String slug UK
+    String theme
+    Number difficulty "1 a 5"
+    Number duration_min
+    Number min_players
+    Number max_players
+    Number price_per_person
+    String description
+    String tagline
+    Number min_age
+    String challenges
+    Boolean is_active
   }
   categorias {
-    int id PK
-    varchar nombre UK
-    bool activa
+    Number _id PK
+    String name UK
+    Boolean is_active
   }
   tickets {
-    int id PK
-    int cliente_id FK
-    int agente_id FK "nullable"
-    int categoria_id FK
-    int sala_id FK "nullable"
-    int reserva_id FK "nullable"
-    varchar asunto
-    text descripcion
-    enum prioridad "baja | media | alta"
-    enum estado "5 estados"
-    datetime creado_en
-    datetime actualizado_en
+    Number _id PK
+    Number customer_id "ref usuarios"
+    Number agent_id "ref usuarios, null"
+    Number category_id "ref categorias"
+    Number room_id "ref salas, null"
+    Number booking_id "ref reservas, null"
+    String subject
+    String description
+    String priority "baja | media | alta"
+    String status "5 estados"
+    Date created_at
+    Date updated_at
+    Date closed_at
   }
   mensajes {
-    int id PK
-    int ticket_id FK
-    int autor_id FK
-    text texto
-    bool nota_interna
-    datetime creado_en
+    ObjectId _id PK
+    Number ticket_id "ref tickets"
+    Number author_id "ref usuarios"
+    String body
+    Boolean is_internal
+    Date created_at
   }
   historial_estados {
-    int id PK
-    int ticket_id FK
-    int autor_id FK
-    enum estado_anterior
-    enum estado_nuevo
-    datetime fecha_cambio
+    ObjectId _id PK
+    Number ticket_id "ref tickets"
+    Number changed_by_id "ref usuarios"
+    String old_status
+    String new_status
+    Date changed_at
   }
   reservas {
-    int id PK
-    int cliente_id FK
-    int sala_id FK
-    datetime fecha_hora
-    tinyint jugadores
-    enum estado
+    Number _id PK
+    Number customer_id "ref usuarios"
+    Number room_id "ref salas"
+    String starts_at
+    Number players
+    String status
   }
 </pre>
   </div>
 </section>
 
 <section>
-  <h2>Las tablas una a una</h2>
+  <h2>Las colecciones una a una</h2>
   <div class="tables">
     <div class="tcard"><div class="thead"><h3>usuarios</h3><span class="badge">Obligatoria</span></div>
       <p>Todas las personas que entran en la web. El rol decide qué puede hacer cada una.</p>
       <div class="cols"><table>
-        <tr><td>id<span class="k pk">PK</span></td><td>INT</td><td>Identificador</td></tr>
-        <tr><td>email<span class="k">ÚNICO</span></td><td>VARCHAR(150)</td><td>No puede haber dos cuentas con el mismo email</td></tr>
-        <tr><td>hash_contrasena</td><td>VARCHAR(255)</td><td>Hash bcrypt, nunca la contraseña</td></tr>
-        <tr><td>rol</td><td>ENUM</td><td><code>cliente</code> por defecto; solo el admin lo cambia</td></tr>
-        <tr><td>activo</td><td>BOOLEAN</td><td>Para bloquear una cuenta sin borrarla</td></tr>
+        <tr><td>_id<span class="k pk">PK</span></td><td>Number</td><td>Identificador (1, 2, 3…)</td></tr>
+        <tr><td>email<span class="k">unique</span></td><td>String</td><td>No puede haber dos cuentas con el mismo email</td></tr>
+        <tr><td>password</td><td>String</td><td>Hash bcrypt, nunca la contraseña. Con <code>select: false</code> no sale en las consultas</td></tr>
+        <tr><td>role</td><td>String (enum)</td><td><code>cliente</code> por defecto; solo el admin lo cambia</td></tr>
+        <tr><td>is_active</td><td>Boolean</td><td>Para bloquear una cuenta sin borrarla</td></tr>
       </table></div></div>
     <div class="tcard"><div class="thead"><h3>salas</h3><span class="badge">CRUD temático</span></div>
       <p>Las salas del catálogo. Es la entidad propia del negocio que pide el enunciado.</p>
       <div class="cols"><table>
-        <tr><td>nombre, slug<span class="k">ÚNICO</span></td><td>VARCHAR</td><td>El slug forma la URL: <code>/salas/operacion-david</code></td></tr>
-        <tr><td>dificultad</td><td>TINYINT</td><td>De 1 a 5, comprobado con CHECK</td></tr>
-        <tr><td>jugadores_min, jugadores_max</td><td>TINYINT</td><td>CHECK: máximo ≥ mínimo</td></tr>
-        <tr><td>precio_persona</td><td>DECIMAL(6,2)</td><td>Precio orientativo, sin pagos reales</td></tr>
-        <tr><td>lema, edad_minima</td><td>VARCHAR, TINYINT</td><td>Lema de la tarjeta y edad mínima (0 = sin mínimo)</td></tr>
-        <tr><td>pruebas</td><td>TEXT</td><td>Pruebas de la sala que salen en su ficha, una por línea</td></tr>
-        <tr><td>activa</td><td>BOOLEAN</td><td>"Eliminar" desactiva si ya tiene tickets</td></tr>
+        <tr><td>name, slug<span class="k">unique</span></td><td>String</td><td>El slug forma la URL: <code>sala.html?slug=operacion-david</code></td></tr>
+        <tr><td>difficulty</td><td>Number</td><td>De 1 a 5 (<code>min</code> y <code>max</code> en el esquema)</td></tr>
+        <tr><td>min_players, max_players</td><td>Number</td><td>El máximo no puede ser menor que el mínimo</td></tr>
+        <tr><td>price_per_person</td><td>Number</td><td>Precio orientativo, sin pagos reales</td></tr>
+        <tr><td>tagline, min_age</td><td>String, Number</td><td>Lema de la tarjeta y edad mínima (0 = sin mínimo)</td></tr>
+        <tr><td>challenges</td><td>String</td><td>Pruebas de la sala que salen en su ficha, una por línea</td></tr>
+        <tr><td>is_active</td><td>Boolean</td><td>"Eliminar" desactiva si ya tiene tickets o reservas</td></tr>
       </table></div></div>
     <div class="tcard"><div class="thead"><h3>tickets</h3><span class="badge">Obligatoria</span></div>
       <p>Cada consulta o incidencia. Se relaciona con quién la abre, quién la atiende y, si procede, con una sala o reserva.</p>
       <div class="cols"><table>
-        <tr><td>cliente_id<span class="k">FK</span></td><td>→ usuarios</td><td>Cliente que lo abre; base del control de propiedad</td></tr>
-        <tr><td>agente_id<span class="k">FK</span></td><td>→ usuarios</td><td>Agente asignado; vacío hasta que el admin lo asigna</td></tr>
-        <tr><td>categoria_id<span class="k">FK</span></td><td>→ categorias</td><td>Obligatoria</td></tr>
-        <tr><td>sala_id, reserva_id<span class="k">FK</span></td><td>→ salas / reservas</td><td>Opcionales: de qué sala o partida se habla</td></tr>
-        <tr><td>prioridad</td><td>ENUM</td><td><code>baja · media · alta</code></td></tr>
-        <tr><td>estado</td><td>ENUM</td><td><code>abierto · en_curso · pendiente_cliente · resuelto · cerrado</code></td></tr>
+        <tr><td>customer_id<span class="k">ref</span></td><td>→ usuarios</td><td>Cliente que lo abre; base del control de propiedad</td></tr>
+        <tr><td>agent_id<span class="k">ref</span></td><td>→ usuarios</td><td>Agente asignado; vacío hasta que el admin lo asigna</td></tr>
+        <tr><td>category_id<span class="k">ref</span></td><td>→ categorias</td><td>Obligatoria</td></tr>
+        <tr><td>room_id, booking_id<span class="k">ref</span></td><td>→ salas / reservas</td><td>Opcionales: de qué sala o partida se habla</td></tr>
+        <tr><td>priority</td><td>String (enum)</td><td><code>baja · media · alta</code></td></tr>
+        <tr><td>status</td><td>String (enum)</td><td><code>abierto · en_curso · pendiente_cliente · resuelto · cerrado</code></td></tr>
       </table></div></div>
     <div class="tcard"><div class="thead"><h3>mensajes</h3><span class="badge">Obligatoria</span></div>
       <p>Las respuestas de la conversación. Guarda quién escribió cada una y cuándo.</p>
       <div class="cols"><table>
-        <tr><td>ticket_id<span class="k">FK</span></td><td>→ tickets</td><td>Si se borra el ticket, se borran sus mensajes</td></tr>
-        <tr><td>autor_id<span class="k">FK</span></td><td>→ usuarios</td><td>Cliente, agente o admin</td></tr>
-        <tr><td>nota_interna</td><td>BOOLEAN</td><td>Mejora: nota que el cliente no ve</td></tr>
+        <tr><td>ticket_id<span class="k">ref</span></td><td>→ tickets</td><td>Ticket al que pertenece</td></tr>
+        <tr><td>author_id<span class="k">ref</span></td><td>→ usuarios</td><td>Cliente, agente o admin</td></tr>
+        <tr><td>is_internal</td><td>Boolean</td><td>Mejora: nota que el cliente no ve</td></tr>
       </table></div></div>
     <div class="tcard"><div class="thead"><h3>historial_estados</h3><span class="badge">Obligatoria</span></div>
-      <p>Un registro por cada cambio de estado, para mostrar el historial y poder auditarlo.</p>
+      <p>Un documento por cada cambio de estado, para mostrar el historial.</p>
       <div class="cols"><table>
-        <tr><td>autor_id<span class="k">FK</span></td><td>→ usuarios</td><td>Quién hizo el cambio</td></tr>
-        <tr><td>estado_anterior</td><td>ENUM</td><td>Vacío en el registro de creación</td></tr>
-        <tr><td>estado_nuevo</td><td>ENUM</td><td>Estado nuevo</td></tr>
+        <tr><td>changed_by_id<span class="k">ref</span></td><td>→ usuarios</td><td>Quién hizo el cambio</td></tr>
+        <tr><td>old_status</td><td>String</td><td>Vacío en el registro de creación</td></tr>
+        <tr><td>new_status</td><td>String</td><td>Estado nuevo</td></tr>
       </table></div></div>
     <div class="tcard"><div class="thead"><h3>categorias</h3><span class="badge">Obligatoria</span></div>
       <p>Tipos de consulta que administra el admin. Se desactivan en vez de borrarse.</p>
       <div class="cols"><table>
-        <tr><td>nombre<span class="k">ÚNICO</span></td><td>VARCHAR(80)</td><td>Reservas, Bonos, Grupos, Objetos perdidos, Reclamaciones, Cuenta</td></tr>
+        <tr><td>name<span class="k">unique</span></td><td>String</td><td>Reservas, Bonos, Grupos, Objetos perdidos, Reclamaciones, Cuenta</td></tr>
       </table></div></div>
-    <div class="tcard"><div class="thead"><h3>reservas</h3><span class="badge opt">Mejora opcional</span></div>
-      <p>Reservas de partida. Es la segunda entidad que se propuso como mejora en la ficha; si no se hace, se quita junto con <code>tickets.reserva_id</code>.</p>
+    <div class="tcard"><div class="thead"><h3>reservas</h3><span class="badge opt">Mejora</span></div>
+      <p>Reservas de partida: la segunda entidad que se propuso como mejora en la ficha.</p>
       <div class="cols"><table>
-        <tr><td>sala_id + fecha_hora<span class="k">ÚNICO</span></td><td>—</td><td>Una sala no se puede reservar dos veces a la misma hora</td></tr>
-        <tr><td>estado</td><td>ENUM</td><td><code>pendiente · confirmada · cancelada</code></td></tr>
+        <tr><td>room_id + starts_at<span class="k">unique</span></td><td>índice</td><td>Una sala no se puede reservar dos veces a la misma hora</td></tr>
+        <tr><td>status</td><td>String (enum)</td><td><code>pendiente · confirmada · cancelada</code></td></tr>
       </table></div></div>
   </div>
 </section>
@@ -207,29 +208,31 @@ erDiagram
 <section>
   <h2>Decisiones de diseño</h2>
   <ul class="dec">
-    <li><b>El rol vive en <code>usuarios.rol</code>.</b> Con tres roles fijos no hace falta una tabla aparte, y el backend lo comprueba en cada petición con un middleware.</li>
-    <li><b>La propiedad se comprueba con <code>tickets.cliente_id</code>.</b> Un cliente solo recibe tickets donde <code>cliente_id</code> es el suyo; un agente, donde <code>agente_id</code> es el suyo. Así se supera la prueba de cambiar el id en la URL.</li>
-    <li><b>El código visible (NXR-0042) no se guarda.</b> La API lo forma a partir del id (<code>'NXR-' + id con 4 cifras</code>), así nunca se duplica ni se desincroniza.</li>
-    <li><b>Desactivar en lugar de borrar.</b> Salas y categorías tienen <code>activa</code> y los usuarios <code>activo</code>; las claves foráneas usan RESTRICT para no perder tickets por un borrado.</li>
-    <li><b>Los datos que el enunciado llama "trazabilidad"</b> están en <code>creado_en</code>, <code>actualizado_en</code>, los mensajes y el historial de estados.</li>
-    <li><b>Validación doble.</b> La base de datos impide valores imposibles (CHECK, UNIQUE, ENUM) y el backend devuelve el error con un mensaje claro y el código HTTP adecuado (400, 409…).</li>
+    <li><b>MongoDB con Mongoose, como en clase.</b> Cada colección tiene su esquema en <code>backend/model/</code> con <code>required</code>, <code>unique</code>, <code>enum</code>, <code>min</code>/<code>max</code> y <code>timestamps</code>. Las relaciones se guardan con <code>ref</code> y se leen con <code>populate</code>.</li>
+    <li><b>Mensajes e historial van en su propia colección</b> y no dentro del ticket, para que funcionen igual que las tablas del modelo orientativo del enunciado y no se repita información.</li>
+    <li><b>Ids numéricos.</b> En vez del ObjectId largo, usuarios, salas, categorías, reservas y tickets llevan un número (1, 2, 3…) que sale de la colección <code>contadores</code>. Así el código del ticket es corto: NXR-0004.</li>
+    <li><b>El rol vive en <code>usuarios.role</code>.</b> Con tres roles fijos no hace falta otra colección, y el backend lo comprueba en cada petición con el middleware <code>permitirRoles</code>.</li>
+    <li><b>La propiedad se comprueba con <code>tickets.customer_id</code>.</b> Un cliente solo recibe tickets donde <code>customer_id</code> es el suyo; un agente, donde <code>agent_id</code> es el suyo. Así se supera la prueba de cambiar el id en la URL.</li>
+    <li><b>Desactivar en lugar de borrar.</b> Salas, categorías y usuarios tienen <code>is_active</code>; una sala con tickets o reservas no se borra, se desactiva, para no perder el historial.</li>
   </ul>
 </section>
 
 <section>
   <h2>Datos de ejemplo y usuarios de prueba</h2>
-  <p>El script crea 6 salas, 6 categorías, 2 reservas, 5 tickets en distintos estados, 10 mensajes y 12 cambios de estado. Todos los usuarios tienen la contraseña <code>Demo1234!</code>, guardada como hash bcrypt.</p>
+  <p><code>npm run carga</code> borra la base de datos y crea 6 salas, 6 categorías, reservas, 5 tickets en distintos estados con sus mensajes y su historial. Todos los usuarios tienen la contraseña <code>Demo1234!</code>, guardada como hash bcrypt.</p>
   <div class="users"><table>
     <tr><td><b>Admin</b></td><td>admin@noexitrooms.test</td><td>Ve y asigna todos los tickets, gestiona salas, usuarios y categorías</td></tr>
     <tr><td><b>Agente</b></td><td>abalos@noexitrooms.test · ramos@noexitrooms.test</td><td>Atienden sus tickets asignados</td></tr>
-    <tr><td><b>Cliente</b></td><td>pedro@ejemplo.test · cristiano@ejemplo.test · rosalia@ejemplo.test · abascal@ejemplo.test</td><td>Pedro tiene 3 tickets, para probar que Cristiano no puede verlos</td></tr>
+    <tr><td><b>Cliente</b></td><td>pedro@ejemplo.test · cristiano@ejemplo.test · rosalia@ejemplo.test · abascal@ejemplo.test</td><td>Pedro tiene tickets, para probar que Cristiano no puede verlos</td></tr>
   </table></div>
   <div class="files">
-    <span class="eyebrow">Archivo en la carpeta del proyecto</span>
-    <span class="mono">backend/bbdd/noexitrooms.sql</span>
-    <span style="color:var(--muted);font-size:.9rem">Probado en MariaDB 10.11 (compatible con MySQL 8): crea las 7 tablas, inserta los datos y rechaza valores inválidos como una dificultad de 9.</span>
+    <span class="eyebrow">Archivos en el proyecto</span>
+    <span class="mono">backend/bbdd/datos.js · backend/bbdd/carga-inicial.js</span>
   </div>
 </section>
 
-<footer>NoExitRooms · Joel, Edu e Iván · Modelo de datos v1, 27/10/2026.</footer>
+<footer>NoExitRooms · Joel, Edu e Iván · Modelo de datos v2 (MongoDB), 30/11/2026.</footer>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
