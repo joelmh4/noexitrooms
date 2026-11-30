@@ -13,7 +13,7 @@ ruta.use(verificarToken);
  *     tags: [Tickets]
  *     summary: Listar los tickets que puedo ver
  *     description: Cada rol recibe solo lo suyo (ver la etiqueta Tickets). Los filtros se suman.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: status, in: query, schema: { $ref: "#/components/schemas/Estado" } }
  *       - { name: priority, in: query, schema: { $ref: "#/components/schemas/Prioridad" } }
@@ -33,7 +33,7 @@ ruta.use(verificarToken);
  *       Cliente o admin. Nace en estado `abierto`; la descripción se guarda también como primer mensaje.
  *       El admin puede abrirlo en nombre de un cliente con `customer_id`. Si se indica `booking_id`,
  *       la reserva tiene que ser del cliente y la sala se toma de ella.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -65,7 +65,7 @@ ruta.post("/", permitirRoles("cliente", "admin"), ticketController.create);
  *   get:
  *     tags: [Tickets]
  *     summary: Ver un ticket con sus mensajes y su historial
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     responses:
  *       "200": { description: Ticket, content: { application/json: { schema: { $ref: "#/components/schemas/TicketDetalle" } } } }
  *       "401": { $ref: "#/components/responses/SinSesion" }
@@ -74,7 +74,7 @@ ruta.post("/", permitirRoles("cliente", "admin"), ticketController.create);
  *     tags: [Tickets]
  *     summary: Cambiar la prioridad o la categoría
  *     description: El agente que lleva el ticket o el admin.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -105,7 +105,7 @@ ruta.patch("/:id", permitirRoles("agente", "admin"), ticketController.updateById
  *       El cliente del ticket, el agente que lo lleva o el admin. `is_internal: true` es una nota que el cliente
  *       no ve (solo equipo). Si el cliente contesta a un ticket `pendiente_cliente`, vuelve a `en_curso`.
  *       En un ticket cerrado responde 409.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -138,7 +138,7 @@ ruta.post("/:id/messages", ticketController.addMessage);
  *       - Cliente: de `resuelto` a `cerrado` (confirma el cierre) o a `abierto` (pide reabrir).
  *       - Agente que lo lleva: cualquier estado menos `cerrado`, y no puede reabrir uno cerrado.
  *       - Admin: cualquier cambio.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -165,7 +165,7 @@ ruta.patch("/:id/status", ticketController.updateStatus);
  *     tags: [Tickets]
  *     summary: Asignar o reasignar el ticket
  *     description: Solo admin. Asigna el ticket a cualquier agente activo (o `null` para dejarlo sin asignar). Cliente y agente, 403.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:

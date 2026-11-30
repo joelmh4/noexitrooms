@@ -1,5 +1,5 @@
 // Variables de entorno (.env en local, panel de Render en producción).
-// Si falta una obligatoria, el servidor no arranca: mejor fallar al inicio que a mitad de una petición.
+// Si falta una obligatoria, el servidor no arranca.
 require("dotenv").config({ quiet: true });
 
 function obligatoria(nombre) {

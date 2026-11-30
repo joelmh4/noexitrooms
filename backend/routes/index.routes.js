@@ -46,7 +46,7 @@ ruta.use("/bookings", require('./reservas.routes'));
  *       Agente: solo las de sus tickets. Admin: las de todo el equipo, los tickets sin asignar,
  *       con la carga de cada agente y las reservas. Cliente: 403.
  *       `activos` son los tickets abiertos, en curso o pendientes del cliente.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     responses:
  *       "200":
  *         description: Métricas
