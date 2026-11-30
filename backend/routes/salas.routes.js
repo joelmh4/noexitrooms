@@ -27,7 +27,7 @@ const { verificarToken, sesionOpcional, permitirRoles } = require('../middleware
  *     tags: [Salas]
  *     summary: Crear una sala
  *     description: Solo admin. El slug se genera a partir del nombre.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/DatosSala" } } } }
  *     responses:
  *       "201": { description: Sala creada, content: { application/json: { schema: { $ref: "#/components/schemas/Sala" } } } }
@@ -94,7 +94,7 @@ ruta.get("/:id/slots", sesionOpcional, salaController.findSlots);
  *     tags: [Salas]
  *     summary: Editar una sala
  *     description: Solo admin. Se envían todos los datos de la sala (también sirve para desactivarla con `is_active false`).
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/DatosSala" } } } }
  *     responses:
  *       "200": { description: Sala guardada, content: { application/json: { schema: { $ref: "#/components/schemas/Sala" } } } }
@@ -107,7 +107,7 @@ ruta.get("/:id/slots", sesionOpcional, salaController.findSlots);
  *     tags: [Salas]
  *     summary: Borrar una sala
  *     description: Solo admin. Si tiene tickets o reservas responde 409 y hay que desactivarla.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     responses:
  *       "204": { description: Sala borrada }
  *       "401": { $ref: "#/components/responses/SinSesion" }

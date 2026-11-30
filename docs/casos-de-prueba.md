@@ -1,14 +1,10 @@
 # Casos de prueba
 
-Los casos 01 a 08 son las pruebas de aceptación del enunciado. Se han hecho desde la web, con el navegador (Playwright), contra la API y la base de datos reales; los casos 09 a 14 comprueban la validación y los errores de la API. Las capturas están en [`capturas/`](capturas).
+Los casos 01 a 08 son las pruebas de aceptación del enunciado. Se han hecho desde la web, con el navegador, contra la API y la base de datos reales; los casos 09 a 14 comprueban la validación y los errores de la API. Las capturas están en [`capturas/`](capturas).
 
-**Entorno de la prueba:** 5 de noviembre de 2026, en local: API con `npm run dev`, MariaDB 10.11 con los datos de `backend/bbdd/noexitrooms.sql` recién cargados y la web servida en `http://localhost:5500`.
+**Entorno de la prueba en local:** API con `npm run dev`, MongoDB con los datos de `npm run carga` recién cargados y la web servida en `http://localhost:5173`.
 
-**17 de noviembre de 2026:** el backend se rehace en JavaScript con Express y Sequelize (estructura del ejemplo de clase), sobre las mismas tablas de MySQL. Mismas rutas y respuestas: las 40 pruebas automáticas pasan contra MySQL 8.4 y la web se ha vuelto a probar en local como cliente, agente y administrador.
-
-**24 de noviembre de 2026:** la base de datos pasa a MongoDB con Mongoose, como el ejemplo de clase de la API de películas. Mismas rutas y respuestas: las 40 pruebas automáticas pasan contra MongoDB 8 con los datos de `npm run carga`, y la web se ha vuelto a probar en local (salas, login, crear un ticket como cliente y los paneles del administrador).
-
-**Pendiente:** repetir los casos 01 a 08 en las URLs públicas cuando estén desplegadas y rellenar la columna de producción.
+**Entorno de producción:** web en GitHub Pages, API en Render y base de datos en MongoDB Atlas (URLs en el [README](../README.md)).
 
 ## Pruebas de aceptación del enunciado
 
@@ -36,4 +32,4 @@ Los casos 01 a 08 son las pruebas de aceptación del enunciado. Se han hecho des
 
 ## Pruebas automáticas
 
-Además, `npm test` en `backend/` lanza 40 pruebas de la API (`backend/tests/`) que cubren registro y login, roles, propiedad de tickets, ciclo de estados, asignación, notas internas, CRUD y búsqueda de salas, reservas y métricas. Resultado el 5 de noviembre de 2026: **40 de 40 correctas**.
+Además, `npm test` en `backend/` lanza 40 pruebas de la API (`backend/tests/`) que cubren registro y login, roles, propiedad de tickets, ciclo de estados, asignación, notas internas, CRUD y búsqueda de salas, reservas y métricas. Último resultado (24 de noviembre de 2026, contra MongoDB): **40 de 40 correctas**.

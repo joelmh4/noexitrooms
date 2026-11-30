@@ -13,7 +13,7 @@ ruta.use(verificarToken);
  *     tags: [Reservas]
  *     summary: Todas las reservas (equipo)
  *     description: Agente o admin.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: status, in: query, schema: { type: string, enum: [pendiente, confirmada, cancelada] } }
  *       - { name: room_id, in: query, schema: { type: integer } }
@@ -29,7 +29,7 @@ ruta.use(verificarToken);
  *     description: |
  *       Solo cliente. La hora tiene que ser un pase de la sala y no haber pasado, y los jugadores tienen que caber.
  *       Si otra persona tiene ese hueco responde 409.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -58,7 +58,7 @@ ruta.get("/", permitirRoles("agente", "admin"), reservaController.findAll);
  *     tags: [Reservas]
  *     summary: Mis reservas
  *     description: Solo cliente. De la más lejana a la más antigua.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     responses:
  *       "200": { description: Reservas, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Reserva" } } } } }
  *       "401": { $ref: "#/components/responses/SinSesion" }
@@ -76,7 +76,7 @@ ruta.get("/me", permitirRoles("cliente"), reservaController.findMine);
  *     description: |
  *       Agente o admin: confirmar o cancelar. Cliente: solo cancelar una suya que no haya empezado (las de otros dan 404).
  *       Una reserva cancelada no se recupera; su hueco queda libre para otra reserva.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: id, in: path, required: true, schema: { type: integer } }
  *     requestBody:

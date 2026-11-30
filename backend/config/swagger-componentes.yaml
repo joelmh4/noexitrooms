@@ -24,11 +24,6 @@ tags:
       Horarios y reservas. Las horas son de Madrid y van sin zona horaria: `AAAA-MM-DDTHH:MM:SS`.
       Una reserva nace `pendiente` hasta que la confirma el equipo.
 components:
-  securitySchemes:
-    token:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
   responses:
     DatosInvalidos:
       description: Datos incompletos o no válidos (400). `campos` dice qué falla en cada uno.

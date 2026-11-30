@@ -13,7 +13,7 @@ ruta.use(verificarToken);
  *     tags: [Perfil]
  *     summary: Ver mi perfil
  *     description: Cualquier rol con sesión.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     responses:
  *       "200": { description: Mis datos, content: { application/json: { schema: { $ref: "#/components/schemas/Usuario" } } } }
  *       "401": { $ref: "#/components/responses/SinSesion" }
@@ -21,7 +21,7 @@ ruta.use(verificarToken);
  *     tags: [Perfil]
  *     summary: Editar mi nombre y email
  *     description: Cualquier rol con sesión. El rol no se puede cambiar desde aquí.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -48,7 +48,7 @@ ruta.put("/me", usuarioController.updateMe);
  *     tags: [Perfil]
  *     summary: Cambiar mi contraseña
  *     description: Pide la contraseña actual. Cualquier rol con sesión.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -74,7 +74,7 @@ ruta.put("/me/password", usuarioController.changeMyPassword);
  *     summary: Listar usuarios
  *     description: |
  *       Solo admin, con filtros. Cliente y agente: 403.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: role, in: query, schema: { $ref: "#/components/schemas/Rol" }, description: Filtrar por rol }
  *       - { name: q, in: query, schema: { type: string }, description: Buscar en nombre o email }
@@ -93,7 +93,7 @@ ruta.get("/", permitirRoles("admin"), usuarioController.getUsers);
  *     tags: [Usuarios]
  *     summary: Cambiar el rol de un usuario o activarlo/desactivarlo
  *     description: Solo admin. Un admin no puede cambiarse su propio rol ni desactivarse (409).
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: id, in: path, required: true, schema: { type: integer } }
  *     requestBody:

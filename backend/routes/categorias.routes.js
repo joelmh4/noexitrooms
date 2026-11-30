@@ -25,7 +25,7 @@ const sesionSiPideTodas = (req, res, next) => (pideTodas(req.query.all) ? verifi
  *     tags: [Categorías]
  *     summary: Crear una categoría
  *     description: Solo admin.
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     requestBody:
  *       required: true
  *       content:
@@ -52,7 +52,7 @@ ruta.post("/", verificarToken, permitirRoles("admin"), categoriaController.creat
  *     tags: [Categorías]
  *     summary: Renombrar o activar/desactivar una categoría
  *     description: Solo admin. Las categorías no se borran, se desactivan (los tickets antiguos la conservan).
- *     security: [{ token: [] }]
+ *     security: [{ bearerAuth: [] }]
  *     parameters:
  *       - { name: id, in: path, required: true, schema: { type: integer } }
  *     requestBody:

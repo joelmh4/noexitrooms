@@ -15,7 +15,16 @@ const options = {
         "Las rutas con candado necesitan la cabecera `Authorization: Bearer <token>`, " +
         "que se obtiene con `POST /auth/login`."
     },
-    servers: [{ url: "/api" }]
+    servers: [{ url: "/api" }],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT"
+        }
+      }
+    }
   },
   apis: [
     path.join(__dirname, "swagger-componentes.yaml"),

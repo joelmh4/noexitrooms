@@ -7,11 +7,8 @@ const { ErrorApi } = require("../middleware/errores.middleware");
 const v = require("../utils/validacion");
 
 const COSTE_BCRYPT = 10;
-// Hash de relleno: si el email no existe se compara igual, para que la respuesta tarde lo mismo
-// y no se pueda averiguar qué emails están registrados midiendo el tiempo
-const HASH_RELLENO = bcrypt.hashSync("relleno-no-valido", COSTE_BCRYPT);
 
-// Mismo orden que antes: primero clientes, luego agentes y luego admins; dentro, por nombre
+// Primero clientes, luego agentes y luego admins; dentro de cada rol, por nombre
 const ordenarPorRol = lista =>
     lista.sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role) || a.name.localeCompare(b.name, "es"));
 
@@ -45,7 +42,7 @@ class UsuarioController {
 
         //Con select("+password") pedimos también el hash, que el modelo oculta (select: false)
         const user = await Usuario.findOne({ email }).select("+password");
-        const isTruePassword = await bcrypt.compare(password, user ? user.password : HASH_RELLENO);
+        const isTruePassword = user ? await bcrypt.compare(password, user.password) : false;
 
         if (!user || !isTruePassword) throw ErrorApi.sinSesion("El email o la contraseña no son correctos.");
         if (!user.is_active) throw ErrorApi.prohibido("Esta cuenta está desactivada. Escríbenos desde Contacto.");
