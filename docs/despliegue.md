@@ -26,7 +26,7 @@ Navegador ──► https://joelmh4.github.io/noexitrooms/  (GitHub Pages)
    MONGO_URL=mongodb+srv://usuario:contraseña@cluster0.xxxxx.mongodb.net/noexitrooms?retryWrites=true&w=majority
    ```
 
-4. Carga las colecciones y los datos de ejemplo desde tu ordenador: pon esa `MONGO_URL` en `backend/.env` y ejecuta `npm run carga` dentro de `backend/`. **Ojo:** borra la base de datos si ya existía; úsalo solo la primera vez o para dejarla como al principio.
+4. Carga las colecciones y los datos de ejemplo desde tu ordenador: pon esa `MONGO_URL` en `backend/.env` y ejecuta `npm run carga` dentro de `backend/`. **Ojo:** borra la base de datos si ya existía; úsalo solo la primera vez o para dejarla como al principio. Si no lo haces, no pasa nada: la API carga sola los datos de ejemplo al arrancar cuando la base de datos está vacía.
 
 ## 2. API en Render
 

@@ -2,10 +2,16 @@
 const mongoose = require('mongoose');
 const app = require('./app');
 const entorno = require('./config/entorno');
+const Usuario = require('./model/usuario.model');
+const cargarDatos = require('./bbdd/carga-inicial');
 
 mongoose.connect(entorno.mongoUrl)
-    .then(() => {
+    .then(async () => {
         console.log("BBDD en marcha!!");
+        // Si la base de datos está vacía (por ejemplo, la primera vez en Atlas), se cargan los datos de ejemplo
+        if (await Usuario.countDocuments() === 0) {
+            await cargarDatos();
+        }
         // El puerto donde se ejecuta la API (Render lo da en la variable PORT)
         app.listen(entorno.puerto, (err) => {
             //Express 5 pasa aquí el error si el puerto no se puede abrir (por ejemplo, porque ya está ocupado)
