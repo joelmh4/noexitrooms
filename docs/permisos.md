@@ -4,9 +4,9 @@ Hay tres roles: **cliente**, **agente** (soporte) y **administrador**. El visita
 
 ## Cómo lo comprueba el backend
 
-1. **`autenticar`** (`backend/src/middleware/autenticar.ts`) lee el token JWT de la cabecera `Authorization: Bearer ...`. Sin token, o con uno caducado o falso, responde **401**.
-2. **`permitir(...roles)`** (`backend/src/middleware/permitir.ts`) mira el rol del usuario del token. Si no está en la lista de la ruta, responde **403**.
-3. **Propiedad del recurso:** los servicios filtran por el usuario. Un cliente que pide un ticket que no es suyo, o un agente que pide uno que no tiene asignado, recibe **404**, igual que si no existiera, para no revelar qué tickets hay.
+1. **`verificarToken`** (`backend/middleware/auth.middleware.js`) lee el token JWT de la cabecera `Authorization: Bearer ...`. Sin token, o con uno caducado o falso, responde **401**.
+2. **`permitirRoles(...roles)`** (`backend/middleware/auth.middleware.js`) mira el rol del usuario del token. Si no está en la lista de la ruta, responde **403**.
+3. **Propiedad del recurso:** los controladores filtran por el usuario. Un cliente que pide un ticket que no es suyo, o un agente que pide uno que no tiene asignado, recibe **404**, igual que si no existiera, para no revelar qué tickets hay.
 
 El registro público siempre crea la cuenta con rol cliente, aunque se envíe otro rol en la petición. Solo el administrador cambia roles, y no puede quitarse el suyo.
 
