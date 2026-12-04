@@ -19,7 +19,6 @@ Para usar otra API, copia `.env.example` como `.env` y cambia `VITE_API_URL`.
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo de Vite (se recarga al guardar) |
 | `npm run build` | Genera la web en `dist/` (la que se publica en GitHub Pages) |
-| `npm run preview` | Sirve `dist/` para comprobarla: http://localhost:4173/noexitrooms/ |
 
 ## Carpetas
 
@@ -29,10 +28,10 @@ frontend/
 ├── vite.config.js        Plugin de React y base /noexitrooms/ para GitHub Pages
 ├── public/img/           Imágenes, logos y fotos de las salas
 └── src/
-    ├── main.jsx          Punto de entrada: BrowserRouter, AuthProvider y ToastProvider
+    ├── main.jsx          Punto de entrada: BrowserRouter y AuthProvider
     ├── App.jsx           Todas las rutas de la web
     ├── api/api.js        fetch a la API (apiGet, apiPost, apiPut, apiPatch, apiDelete) con el token
-    ├── context/          AuthContext (usuario y sesión) y ToastContext (avisos flotantes)
+    ├── context/          AuthContext (usuario y sesión)
     ├── components/       Cabecera, pie, plantillas, ProtectedRoute, tablas, chips...
     ├── pages/            Una página por archivo (Inicio, Salas, Login, Admin...)
     ├── utils/datos.js    Textos (estados, prioridades, roles) y funciones de formato
@@ -50,7 +49,7 @@ frontend/
 | `/mis-tickets`, `/mis-tickets/:id`, `/nuevo-ticket`, `/perfil` | Área del cliente | Cliente |
 | `/soporte` | Tickets asignados | Agente |
 | `/soporte/:id` | Gestión de un ticket | Agente y admin |
-| `/admin`, `/admin/tickets`, `/admin/salas`, `/admin/reservas`, `/admin/usuarios`, `/admin/categorias`, `/admin/nuevo-ticket` | Panel de administración | Admin |
+| `/admin`, `/admin/tickets`, `/admin/salas`, `/admin/salas/nueva`, `/admin/salas/:id/editar`, `/admin/reservas`, `/admin/usuarios`, `/admin/categorias`, `/admin/nuevo-ticket` | Panel de administración | Admin |
 
 `ProtectedRoute` manda al login si no hay sesión y muestra un aviso si el rol no puede entrar. Ocultar una página en la web no da ni quita permisos: la API comprueba el rol en cada petición.
 

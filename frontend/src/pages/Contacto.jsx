@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router";
 import { Clock, Mail, MapPin, Navigation } from "lucide-react";
-import Mapa from "../components/Mapa";
 import { IMG } from "../utils/datos";
 
 export default function Contacto() {
@@ -24,7 +23,13 @@ export default function Contacto() {
         </div>
         <div className="ficha">
           <div className="tarjeta mapa">
-            <Mapa />
+            <div className="mapa-lienzo" role="region" aria-label="Mapa: NoExitRooms, junto al metro de Tirso de Molina (Madrid)">
+              <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7120%2C40.4085%2C-3.6970%2C40.4160&layer=mapnik&marker=40.4123%2C-3.7045"
+                title="Mapa: NoExitRooms, junto al metro de Tirso de Molina (Madrid)"
+                loading="lazy"
+              ></iframe>
+            </div>
             <div className="mapa-pie">
               <a className="boton boton-primario boton-pequeno" href="https://www.openstreetmap.org/directions?to=40.4123%2C-3.7045#map=17/40.4123/-3.7045" target="_blank" rel="noopener"><Navigation />Cómo llegar</a>
               <a className="subtexto" href="https://www.openstreetmap.org/?mlat=40.4123&mlon=-3.7045#map=17/40.4123/-3.7045" target="_blank" rel="noopener">Ver el mapa más grande</a>

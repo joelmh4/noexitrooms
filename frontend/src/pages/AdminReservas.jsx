@@ -3,14 +3,13 @@ import Aviso from "../components/Aviso";
 import Cargando from "../components/Cargando";
 import Confirmar from "../components/Confirmar";
 import { Pastilla } from "../components/Chips";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch } from "../api/api";
 import { ahoraIso } from "../utils/datos";
 
 const ESTADOS_RESERVA = { pendiente: "Pendiente", confirmada: "Confirmada", cancelada: "Cancelada" };
 
 export default function AdminReservas() {
-  const mostrarToast = useToast();
+  const [mensaje, setMensaje] = useState(null);
   const [reservas, setReservas] = useState(null);
   const [error, setError] = useState("");
   const [estado, setEstado] = useState("pendiente");
@@ -33,10 +32,10 @@ export default function AdminReservas() {
   async function cambiarEstado(reserva, nuevo) {
     try {
       await apiPatch(`/bookings/${reserva.id}/status`, { status: nuevo });
-      mostrarToast("ok", nuevo === "cancelada" ? "Reserva cancelada." : "Reserva confirmada.");
+      setMensaje({ tipo: "ok", texto: nuevo === "cancelada" ? "Reserva cancelada." : "Reserva confirmada." });
       cargar();
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
   }
 
@@ -52,6 +51,7 @@ export default function AdminReservas() {
         <h1 style={{ fontSize: "2rem" }}>Reservas</h1>
         <span className="texto-suave" aria-live="polite">{visibles.length === 1 ? "1 reserva" : `${visibles.length} reservas`}</span>
       </div>
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <form className="fila" role="search" aria-label="Filtrar reservas" onSubmit={(e) => e.preventDefault()}>
         <div className="campo" style={{ minWidth: 200 }}>
           <label className="solo-lectores" htmlFor="estado">Estado</label>

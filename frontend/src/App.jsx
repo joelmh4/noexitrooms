@@ -21,6 +21,7 @@ import GestionTicket from "./pages/GestionTicket";
 import Admin from "./pages/Admin";
 import AdminTickets from "./pages/AdminTickets";
 import AdminSalas from "./pages/AdminSalas";
+import AdminSalaForm from "./pages/AdminSalaForm";
 import AdminReservas from "./pages/AdminReservas";
 import AdminUsuarios from "./pages/AdminUsuarios";
 import AdminCategorias from "./pages/AdminCategorias";
@@ -63,6 +64,8 @@ export default function App() {
         <Route path="/admin/tickets" element={<AdminTickets />} />
         <Route path="/admin/nuevo-ticket" element={<NuevoTicket />} />
         <Route path="/admin/salas" element={<AdminSalas />} />
+        <Route path="/admin/salas/nueva" element={<AdminSalaForm />} />
+        <Route path="/admin/salas/:id/editar" element={<AdminSalaForm />} />
         <Route path="/admin/reservas" element={<AdminReservas />} />
         <Route path="/admin/usuarios" element={<AdminUsuarios />} />
         <Route path="/admin/categorias" element={<AdminCategorias />} />

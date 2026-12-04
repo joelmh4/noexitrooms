@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { Send } from "lucide-react";
 import Aviso from "../components/Aviso";
 import Cargando from "../components/Cargando";
 import Confirmar from "../components/Confirmar";
 import Historial from "../components/Historial";
 import { ChipEstado, ChipPrioridad } from "../components/Chips";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch, apiPost } from "../api/api";
 import { codigoTicket, fechaHora } from "../utils/datos";
 
 // Ticket visto por el cliente
 export default function Ticket() {
   const { id } = useParams();
-  const mostrarToast = useToast();
+  const location = useLocation();
+  const [mensaje, setMensaje] = useState(location.state?.mensaje ? { tipo: "ok", texto: location.state.mensaje } : null);
   const [ticket, setTicket] = useState(null);
   const [error, setError] = useState("");
   const [respuesta, setRespuesta] = useState("");
@@ -46,10 +46,10 @@ export default function Ticket() {
     try {
       await apiPost(`/tickets/${id}/messages`, { body: respuesta, is_internal: false });
       setRespuesta("");
-      mostrarToast("ok", "Mensaje enviado.");
+      setMensaje({ tipo: "ok", texto: "Mensaje enviado." });
       await cargar();
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
     setEnviando(false);
   }
@@ -57,10 +57,10 @@ export default function Ticket() {
   async function cambiarEstado(estado) {
     try {
       await apiPatch(`/tickets/${id}/status`, { status: estado });
-      mostrarToast("ok", estado === "cerrado" ? "Ticket cerrado. ¡Gracias!" : "Ticket reabierto.");
+      setMensaje({ tipo: "ok", texto: estado === "cerrado" ? "Ticket cerrado. ¡Gracias!" : "Ticket reabierto." });
       cargar();
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
   }
 
@@ -86,6 +86,7 @@ export default function Ticket() {
         </div>
         <ChipEstado estado={t.status} />
       </div>
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       {t.status === "pendiente_cliente" && <Aviso tipo="aviso">El equipo está esperando tu respuesta para seguir.</Aviso>}
 
       <div className="detalle">

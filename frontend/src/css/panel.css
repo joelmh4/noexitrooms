@@ -516,3 +516,7 @@ a.monitor:active { transform: translateY(0) scale(.99); transition-duration: 100
 @media (prefers-reduced-motion: reduce) {
   .estado-sistema .piloto { animation: none; }
 }
+
+/* Listas sencillas del dashboard */
+.leyenda li { display: flex; align-items: center; gap: var(--esp-2); }
+.lista-simple { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }

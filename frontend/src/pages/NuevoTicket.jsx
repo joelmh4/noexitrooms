@@ -1,14 +1,14 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import Aviso from "../components/Aviso";
 import Campo from "../components/Campo";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPost } from "../api/api";
 
 // La usan el cliente (/nuevo-ticket) y el admin (/admin/nuevo-ticket)
 export default function NuevoTicket() {
   const { user } = useAuth();
-  const mostrarToast = useToast();
+  const [mensaje, setMensaje] = useState(null);
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const esAdmin = user.role === "admin";
@@ -44,7 +44,7 @@ export default function NuevoTicket() {
           setForm((f) => ({ ...f, category_id: categoria("Bonos"), subject: "Quiero regalar un bono" }));
         }
       })
-      .catch((err) => mostrarToast("error", err.message));
+      .catch((err) => setMensaje({ tipo: "error", texto: err.message }));
   }, []);
 
   function cambiar(e) {
@@ -69,10 +69,10 @@ export default function NuevoTicket() {
         priority: form.priority,
         description: form.description,
       });
-      mostrarToast("ok", esAdmin ? "Ticket creado." : "Ticket creado. Te responderemos lo antes posible.");
-      navigate((esAdmin ? "/soporte/" : "/mis-tickets/") + ticket.id);
+      const texto = esAdmin ? "Ticket creado." : "Ticket creado. Te responderemos lo antes posible.";
+      navigate((esAdmin ? "/soporte/" : "/mis-tickets/") + ticket.id, { state: { mensaje: texto } });
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
       setEnviando(false);
     }
   };
@@ -80,6 +80,7 @@ export default function NuevoTicket() {
   return (
     <>
       <div className="cabecera-pagina"><h1 style={{ fontSize: "2rem" }}>Nuevo ticket</h1></div>
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <form className="tarjeta formulario" onSubmit={onSubmit} noValidate style={{ maxWidth: 760 }}>
         <Campo id="subject" label="Asunto" error={errores.subject} ayuda="Resume tu consulta en una frase.">
           <input id="subject" name="subject" maxLength="150" value={form.subject} onChange={cambiar} />

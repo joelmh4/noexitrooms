@@ -43,13 +43,6 @@ export default function Inicio() {
   const minutos = String(Math.floor(segundos / 60)).padStart(2, "0");
   const segs = String(segundos % 60).padStart(2, "0");
 
-  // La linterna de la portada sigue al ratón
-  function moverFoco(e) {
-    const caja = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--foco-x", `${e.clientX - caja.left}px`);
-    e.currentTarget.style.setProperty("--foco-y", `${e.clientY - caja.top}px`);
-  }
-
   // Sala recomendada según la palanca: la de dificultad más parecida
   const recomendada = [...salas].sort(
     (a, b) => Math.abs(a.difficulty - miedo) - Math.abs(b.difficulty - miedo) || b.difficulty - a.difficulty
@@ -57,7 +50,7 @@ export default function Inicio() {
 
   return (
     <>
-      <section className="portada" id="portada" onMouseMove={moverFoco}>
+      <section className="portada" id="portada">
         <div className="contenedor">
           <div className="portada-texto">
             <span className="etiqueta-superior">Escape rooms en Madrid</span>

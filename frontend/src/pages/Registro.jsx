@@ -6,12 +6,10 @@ import Aviso from "../components/Aviso";
 import Campo from "../components/Campo";
 import CampoClave from "../components/CampoClave";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { EMAIL_VALIDO, IMG, claveValida } from "../utils/datos";
 
 export default function Registro() {
   const { registro } = useAuth();
-  const mostrarToast = useToast();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({ name: "", email: "", password: "", repetir: "", condiciones: false });
@@ -42,8 +40,8 @@ export default function Registro() {
 
     try {
       const usuario = await registro(form.name, form.email, form.password);
-      mostrarToast("ok", `Cuenta creada. ¡Bienvenido/a, ${usuario.name.split(" ")[0]}!`);
-      navigate("/mis-tickets");
+      // El mensaje se muestra en la página siguiente (como en el proyecto de clase)
+      navigate("/mis-tickets", { state: { mensaje: `Cuenta creada. ¡Bienvenido/a, ${usuario.name.split(" ")[0]}!` } });
     } catch (err) {
       if (err.status === 409) setErrores({ email: err.message });
       else setError(err.message);

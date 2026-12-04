@@ -47,7 +47,7 @@ Elementos comunes en todas: **menú de navegación** (cambia según el rol) y **
 | --- | --- | --- | --- |
 | 16 | Dashboard | `/admin` · `Admin.jsx` | Métricas: total de tickets, abiertos, en curso y resueltos/cerrados; lista de tickets sin asignar. |
 | 17 | Todos los tickets | `/admin/tickets` · `AdminTickets.jsx` | Listado completo con filtros por cliente, agente, estado y prioridad. Desde el detalle (`/soporte/:id`, la misma vista que la 15) se asigna, reasigna y cierra. |
-| 18 | Gestión de salas | `/admin/salas` · `AdminSalas.jsx` | Tabla de salas con crear, editar y desactivar o eliminar (CRUD temático). Incluye el formulario de sala. |
+| 18 | Gestión de salas | `/admin/salas` · `AdminSalas.jsx` (+ `/admin/salas/nueva` y `/admin/salas/:id/editar` · `AdminSalaForm.jsx`) | Tabla de salas con crear, editar y desactivar o eliminar (CRUD temático). El formulario de sala va en su propia página. |
 | 19 | Gestión de usuarios | `/admin/usuarios` · `AdminUsuarios.jsx` | Listado de usuarios, cambio de rol (cliente, agente, admin) y activar o desactivar cuentas. |
 | 20 | Categorías de tickets | `/admin/categorias` · `AdminCategorias.jsx` | Crear, editar y activar o desactivar categorías. |
 | 21 | Reservas | `/admin/reservas` · `AdminReservas.jsx` | Listado de reservas; confirmar o cancelar. |
