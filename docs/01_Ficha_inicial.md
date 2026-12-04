@@ -50,13 +50,13 @@ Roles: el **cliente** abre tickets y responde a los suyos; el **agente** es el g
 
 ## Tecnologías previstas
 
-- **Frontend:** HTML, CSS y JavaScript sin frameworks (el enunciado lo permite en el apartado 05). Varias páginas HTML que piden los datos a la API con `fetch` y async/await desde un único archivo (`js/api.js`). Maquetación con CSS propio, Flexbox y Grid, adaptable a móvil. Publicado en GitHub Pages.
+- **Frontend:** React + Vite, como en clase: componentes y páginas en JSX, React Router para las rutas, Context para la sesión y `fetch` con async/await desde un único archivo (`src/api/api.js`). Maquetación con CSS propio, Flexbox y Grid, adaptable a móvil. Publicado en GitHub Pages.
 - **Diseño (Diseño de Interfaces):** wireframes, sitemap y mockups en Figma, con paleta de color, tipografía e iconografía definidas.
 - **Backend:** Node.js + Express en JavaScript, con la estructura del ejemplo de clase de la app de coches (modelos, controladores, rutas y middleware), autenticación con JWT, contraseñas con bcrypt, validación de datos y documentación con Swagger (swagger-jsdoc y swagger-ui-express). Desplegado en Render.
 - **Base de datos:** MongoDB alojado en MongoDB Atlas. Desde Express se accede con Mongoose (esquemas con validaciones y referencias entre colecciones con `ref` y `populate`). Las colecciones y los datos de ejemplo se crean con `npm run carga` (`backend/bbdd/carga-inicial.js`).
 - **Control de versiones:** Git y GitHub, con carpetas `frontend/` y `backend/` separadas y secretos en variables de entorno.
 
-*Nota: en clase se ha visto React + Vite, pero para la web hemos preferido HTML, CSS y JavaScript sin framework, que el enunciado admite y que podemos explicar línea a línea en la defensa. El backend sigue el ejemplo de clase de la app de coches (Express, MongoDB con Mongoose, JWT, bcrypt y Swagger con swagger-jsdoc).*
+*Nota: la primera versión de la web era HTML, CSS y JavaScript sin framework; tras la presentación la pasamos a React + Vite siguiendo lo visto en clase, con el mismo diseño y las mismas páginas. El backend sigue el ejemplo de clase de la app de coches (Express, MongoDB con Mongoose, JWT, bcrypt y Swagger con swagger-jsdoc).*
 
 ## Reparto de responsabilidades
 
