@@ -6,12 +6,10 @@ import Aviso from "../components/Aviso";
 import Campo from "../components/Campo";
 import CampoClave from "../components/CampoClave";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { EMAIL_VALIDO, IMG, claveValida } from "../utils/datos";
 
 export default function Registro() {
   const { registro } = useAuth();
-  const mostrarToast = useToast();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({ name: "", email: "", password: "", repetir: "", condiciones: false });
@@ -22,7 +20,6 @@ export default function Registro() {
     document.title = "Crear cuenta · NoExitRooms";
   }, []);
 
-  // Un solo onChange para todos los campos del formulario
   function cambiar(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
@@ -42,8 +39,7 @@ export default function Registro() {
 
     try {
       const usuario = await registro(form.name, form.email, form.password);
-      mostrarToast("ok", `Cuenta creada. ¡Bienvenido/a, ${usuario.name.split(" ")[0]}!`);
-      navigate("/mis-tickets");
+      navigate("/mis-tickets", { state: { mensaje: `Cuenta creada. ¡Bienvenido/a, ${usuario.name.split(" ")[0]}!` } });
     } catch (err) {
       if (err.status === 409) setErrores({ email: err.message });
       else setError(err.message);

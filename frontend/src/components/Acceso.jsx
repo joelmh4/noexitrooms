@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import Logo from "./Logo";
 import { IMG } from "../utils/datos";
 
-// Plantilla de login y registro: foto a la izquierda y formulario a la derecha
 export default function Acceso({ etiqueta, titulo, texto, children }) {
   useEffect(() => {
     document.body.className = "tema-oscuro";

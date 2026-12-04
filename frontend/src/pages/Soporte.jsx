@@ -5,7 +5,6 @@ import TablaTickets from "../components/TablaTickets";
 import { apiGet } from "../api/api";
 import { ESTADOS, PRIORIDADES } from "../utils/datos";
 
-// Panel del agente: solo ve los tickets que le ha asignado el admin
 export default function Soporte() {
   const [tickets, setTickets] = useState(null);
   const [error, setError] = useState("");

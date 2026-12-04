@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Plus } from "lucide-react";
 import Aviso from "../components/Aviso";
 import Cargando from "../components/Cargando";
 import Confirmar from "../components/Confirmar";
 import TablaTickets from "../components/TablaTickets";
 import { Pastilla } from "../components/Chips";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch } from "../api/api";
 import { ESTADOS, ahoraIso } from "../utils/datos";
 
 export default function MisTickets() {
-  const mostrarToast = useToast();
+  const location = useLocation();
+  const [mensaje, setMensaje] = useState(location.state?.mensaje ? { tipo: "ok", texto: location.state.mensaje } : null);
   const [tickets, setTickets] = useState(null);
   const [reservas, setReservas] = useState([]);
   const [filtro, setFiltro] = useState("todos");
@@ -32,9 +32,9 @@ export default function MisTickets() {
     try {
       await apiPatch(`/bookings/${reserva.id}/status`, { status: "cancelada" });
       setReservas(reservas.filter((r) => r.id !== reserva.id));
-      mostrarToast("ok", "Reserva cancelada.");
+      setMensaje({ tipo: "ok", texto: "Reserva cancelada." });
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
   }
 
@@ -53,6 +53,8 @@ export default function MisTickets() {
         <h1 style={{ fontSize: "2rem" }}>Mis tickets</h1>
         <Link className="boton boton-primario" to="/nuevo-ticket"><Plus /> Nuevo ticket</Link>
       </div>
+
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
 
       {pendientes > 0 && (
         <Aviso tipo="aviso">

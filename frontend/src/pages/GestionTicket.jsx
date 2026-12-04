@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { Send } from "lucide-react";
 import Aviso from "../components/Aviso";
 import Cargando from "../components/Cargando";
 import Historial from "../components/Historial";
 import { ChipEstado, ChipPrioridad } from "../components/Chips";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch, apiPost } from "../api/api";
 import { ESTADOS, PRIORIDADES, codigoTicket, fechaHora, iniciales } from "../utils/datos";
 
-// Ticket visto por el agente o el admin: responder, notas internas, estado, prioridad y asignar
 export default function GestionTicket() {
   const { id } = useParams();
   const { user } = useAuth();
-  const mostrarToast = useToast();
+  const location = useLocation();
+  const [mensaje, setMensaje] = useState(location.state?.mensaje ? { tipo: "ok", texto: location.state.mensaje } : null);
   const esAdmin = user.role === "admin";
   const volver = esAdmin ? ["/admin/tickets", "Todos los tickets"] : ["/soporte", "Mis tickets"];
 
@@ -38,19 +37,17 @@ export default function GestionTicket() {
 
   useEffect(() => {
     cargar();
-    // Solo el admin puede ver la lista de agentes para asignar
     if (esAdmin) {
       apiGet("/users?role=agente").then((lista) => setAgentes(lista.filter((u) => u.is_active)));
     }
   }, [id]);
 
-  // Guarda un cambio, avisa y vuelve a cargar el ticket
-  async function guardar(peticion, mensaje) {
+  async function guardar(peticion, texto) {
     try {
       await peticion();
-      mostrarToast("ok", mensaje);
+      setMensaje({ tipo: "ok", texto: texto });
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
     await cargar();
   }
@@ -83,7 +80,6 @@ export default function GestionTicket() {
   if (!ticket) return <Cargando texto="Cargando ticket…" />;
 
   const t = ticket;
-  // El agente no puede cerrar tickets (solo el admin o el cliente)
   const estados = Object.entries(ESTADOS).filter(([valor]) => esAdmin || valor !== "cerrado" || t.status === "cerrado");
 
   return (
@@ -97,6 +93,7 @@ export default function GestionTicket() {
         <div className="fila"><ChipPrioridad prioridad={t.priority} /> <ChipEstado estado={t.status} /></div>
       </div>
 
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <div className="detalle">
         <div className="pila">
           <section className="tarjeta">

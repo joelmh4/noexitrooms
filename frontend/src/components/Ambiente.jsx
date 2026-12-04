@@ -1,4 +1,3 @@
-// Pantallita con texto de ambientación en la ficha de cada sala
 const AMBIENTES = {
   "el-manicomio-de-san-tomas": {
     titulo: "Terminal del pabellón C · 1974",

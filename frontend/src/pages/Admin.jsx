@@ -3,20 +3,11 @@ import { Link } from "react-router";
 import Aviso from "../components/Aviso";
 import Cargando from "../components/Cargando";
 import { ChipEstado, ChipPrioridad } from "../components/Chips";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch } from "../api/api";
-import { ESTADOS, codigoTicket, fechaHora, fechaIso, iniciales } from "../utils/datos";
+import { codigoTicket, fechaHora } from "../utils/datos";
 
 const URGENCIA = ["alta", "media", "baja"];
 
-// Variable CSS del color de cada estado
-const colorEstado = (e) => {
-  if (e === "en_curso") return "var(--estado-en-curso)";
-  if (e === "pendiente_cliente") return "var(--estado-pendiente)";
-  return `var(--estado-${e})`;
-};
-
-// Tarjeta de arriba del dashboard (si tiene enlace es un <Link>)
 function Monitor({ titulo, valor, detalle, color, href, alerta }) {
   const dentro = (
     <>
@@ -31,7 +22,7 @@ function Monitor({ titulo, valor, detalle, color, href, alerta }) {
 }
 
 export default function Admin() {
-  const mostrarToast = useToast();
+  const [mensaje, setMensaje] = useState(null);
   const [stats, setStats] = useState(null);
   const [tickets, setTickets] = useState([]);
   const [agentes, setAgentes] = useState([]);
@@ -58,10 +49,10 @@ export default function Admin() {
     try {
       await apiPatch(`/tickets/${ticketId}/assign`, { agent_id: Number(agenteId) });
       const agente = agentes.find((a) => a.id === Number(agenteId));
-      mostrarToast("ok", `${codigoTicket(ticketId)} asignado a ${agente.name}.`);
+      setMensaje({ tipo: "ok", texto: `${codigoTicket(ticketId)} asignado a ${agente.name}.` });
       cargar();
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
   }
 
@@ -74,25 +65,6 @@ export default function Admin() {
   if (horas !== null) tiempo = horas < 48 ? String(horas).replace(".", ",") + " h" : Math.round(horas / 24) + " d";
 
   const estados = Object.entries(t.por_estado);
-  const maxPrioridad = Math.max(1, ...Object.values(t.activos_por_prioridad));
-  const maxCarga = Math.max(1, ...stats.agentes.map((a) => a.activos));
-  const maxCategoria = Math.max(1, ...t.por_categoria.map((c) => c.n));
-
-  // Tickets creados cada uno de los últimos 7 días
-  const porDia = {};
-  t.creados_ultimos_7_dias.forEach((d) => (porDia[d.dia] = d.n));
-  const dias = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() - 6 + i);
-    dias.push({
-      n: porDia[fechaIso(d)] || 0,
-      letra: d.toLocaleDateString("es-ES", { weekday: "narrow" }),
-      nombre: d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric" }),
-    });
-  }
-  const maxDia = Math.max(1, ...dias.map((d) => d.n));
-  const totalSemana = dias.reduce((suma, d) => suma + d.n, 0);
 
   const libres = tickets
     .filter((x) => x.agent_id === null && x.status !== "cerrado")
@@ -108,6 +80,7 @@ export default function Admin() {
         <Link className="boton boton-secundario" to="/admin/tickets">Ver todos los tickets</Link>
       </div>
 
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <div className="monitores">
         <Monitor titulo="Activos" valor={t.activos} detalle={`de ${t.total} en total`} color="var(--estado-abierto)" href="/admin/tickets" />
         <Monitor
@@ -129,11 +102,6 @@ export default function Admin() {
           <h2 className="modulo-titulo" id="t-cola">Cola de tickets</h2>
           {t.total === 0 ? <p className="vacio">Todavía no hay tickets.</p> : (
             <>
-              <div className="barra-apilada" role="img" aria-label={estados.map(([e, n]) => `${ESTADOS[e]}: ${n}`).join(", ")}>
-                {estados.filter(([, n]) => n > 0).map(([e, n]) => (
-                  <span key={e} style={{ flex: n, "--c": colorEstado(e) }} title={`${ESTADOS[e]}: ${n}`}></span>
-                ))}
-              </div>
               <ul className="leyenda">
                 {estados.map(([e, n]) => (
                   <li key={e}><Link to={"/admin/tickets?estado=" + e}><ChipEstado estado={e} /><b>{n}</b></Link></li>
@@ -145,15 +113,11 @@ export default function Admin() {
 
         <section className="modulo" aria-labelledby="t-prioridad">
           <h2 className="modulo-titulo" id="t-prioridad">Activos por prioridad</h2>
-          <div className="barras-lista">
+          <ul className="leyenda">
             {URGENCIA.map((p) => (
-              <div key={p} className="barra-fila">
-                <ChipPrioridad prioridad={p} />
-                <span className="barra-pista"><span style={{ width: (t.activos_por_prioridad[p] / maxPrioridad) * 100 + "%", "--c": `var(--prioridad-${p})` }}></span></span>
-                <b>{t.activos_por_prioridad[p]}</b>
-              </div>
+              <li key={p}><ChipPrioridad prioridad={p} /><b>{t.activos_por_prioridad[p]}</b></li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section className="modulo modulo-ancho" aria-labelledby="t-libres">
@@ -186,53 +150,26 @@ export default function Admin() {
 
         <section className="modulo" aria-labelledby="t-carga">
           <h2 className="modulo-titulo" id="t-carga">Carga de los agentes</h2>
-          <div className="pila">
-            {stats.agentes.length === 0 && <p className="vacio">No hay agentes activos.</p>}
-            {stats.agentes.map((a) => (
-              <div key={a.id || a.name} className="agente-carga">
-                <div className="fila-entre">
-                  <span className="fila" style={{ gap: 10 }}><span className="avatar">{iniciales(a.name)}</span><b>{a.name}</b></span>
-                  <span className="subtexto">{a.resueltos} {a.resueltos === 1 ? "resuelto" : "resueltos"}</span>
-                </div>
-                <span className="barra-pista" role="img" aria-label={`${a.activos} activos, ${a.pendientes_cliente} esperando al cliente`}>
-                  <span style={{ width: ((a.activos - a.pendientes_cliente) / maxCarga) * 100 + "%", "--c": "var(--estado-en-curso)" }}></span>
-                  <span style={{ width: (a.pendientes_cliente / maxCarga) * 100 + "%", "--c": "var(--estado-pendiente)" }}></span>
-                </span>
-                <span className="subtexto">
-                  {a.activos} {a.activos === 1 ? "activo" : "activos"}
-                  {a.pendientes_cliente > 0 && ` · ${a.pendientes_cliente} esperando al cliente`}
-                </span>
-              </div>
-            ))}
-          </div>
+          {stats.agentes.length === 0 ? <p className="vacio">No hay agentes activos.</p> : (
+            <ul className="lista-simple">
+              {stats.agentes.map((a) => (
+                <li key={a.id || a.name}>
+                  <b>{a.name}</b>: {a.activos} activos ({a.pendientes_cliente} esperan al cliente), {a.resueltos} resueltos
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="modulo modulo-ancho" aria-labelledby="t-categorias">
           <h2 className="modulo-titulo" id="t-categorias">Tickets por categoría</h2>
-          <div className="barras-lista">
+          <ul className="lista-simple">
             {t.por_categoria.map((c) => (
-              <div key={c.name} className="barra-fila barra-fila-texto">
-                <span>{c.name}</span>
-                <span className="barra-pista"><span style={{ width: (c.n / maxCategoria) * 100 + "%", "--c": "var(--color-neon)" }}></span></span>
-                <b>{c.n}</b>
-              </div>
+              <li key={c.name}>{c.name}: <b>{c.n}</b></li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section className="modulo" aria-labelledby="t-semana">
-          <h2 className="modulo-titulo" id="t-semana">Creados esta semana</h2>
-          <div className="columnas" role="img" aria-label={dias.map((d) => `${d.nombre}: ${d.n}`).join(", ")}>
-            {dias.map((d, i) => (
-              <span key={i} className={"columna" + (i === 6 ? " hoy" : "")} title={`${d.nombre}: ${d.n}`}>
-                <b>{d.n || ""}</b>
-                <i style={{ height: Math.max(4, (d.n / maxDia) * 100) + "%" }}></i>
-                <small>{d.letra}</small>
-              </span>
-            ))}
-          </div>
-          <p className="subtexto">{totalSemana} tickets nuevos en los últimos 7 días</p>
-        </section>
       </div>
     </>
   );

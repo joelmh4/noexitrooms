@@ -1025,8 +1025,6 @@ dialog[open] { animation: aparecer-dialogo var(--dur) var(--curva); }
   pointer-events: none;
   background: radial-gradient(ellipse 70% 65% at 50% 55%, transparent 55%, rgba(8, 9, 10, .7) 100%);
 }
-.mapa-oscuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(.75) brightness(.78) contrast(1.15) sepia(.25) hue-rotate(40deg); }
-.mapa-oscuro.leaflet-container { background: #0E1012; font-family: var(--font-texto); }
 .mapa-pie {
   display: flex;
   align-items: center;
@@ -1037,92 +1035,6 @@ dialog[open] { animation: aparecer-dialogo var(--dur) var(--curva); }
   border-top: 1px solid var(--borde);
 }
 .mapa-pie .boton svg { width: 16px; height: 16px; }
-.marcador-local { background: none; border: 0; }
-.marcador-pin {
-  position: relative;
-  width: 48px;
-  height: 60px;
-  overflow: visible;
-  filter: drop-shadow(0 0 10px rgba(152, 252, 2, .55)) drop-shadow(0 6px 8px rgba(0,0,0,.6));
-  transition: transform var(--dur) var(--curva);
-  transform-origin: 50% 100%;
-}
-.marcador-pin > path { fill: var(--color-neon); stroke: #0E1012; stroke-width: 1.5; }
-.marcador-candado rect, .marcador-candado circle { fill: #0E1012; }
-.marcador-candado path { stroke: #0E1012; stroke-width: 3; stroke-linecap: round; }
-.marcador-local:hover .marcador-pin, .marcador-local:focus-visible .marcador-pin { transform: scale(1.1) translateY(-2px); }
-.marcador-local:focus-visible { outline: none; }
-.marcador-local:focus-visible .marcador-pin { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 14px rgba(152, 252, 2, .9)); }
-.marcador-pulso {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 22px;
-  height: 10px;
-  margin-left: -11px;
-  border-radius: 50%;
-  border: 2px solid var(--color-neon);
-  opacity: 0;
-  animation: radar 2.4s ease-out infinite;
-}
-@keyframes radar { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(4.5); opacity: 0; } }
-.popup-local .leaflet-popup-content-wrapper {
-  background: rgba(20, 23, 25, .94);
-  color: var(--texto);
-  border: 1px solid rgba(152, 252, 2, .25);
-  border-radius: var(--radio-lg);
-  box-shadow: 0 18px 40px -10px rgba(0,0,0,.8);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.popup-local .leaflet-popup-tip { background: rgba(20, 23, 25, .94); border: 1px solid rgba(152, 252, 2, .25); box-shadow: none; }
-.popup-local .leaflet-popup-content {
-  margin: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: var(--font-texto);
-  font-size: .88rem;
-  line-height: 1.4;
-  color: var(--texto-suave);
-}
-.popup-local .etiqueta-superior { font-size: .68rem; }
-.popup-titulo { font-family: var(--font-titulos); font-size: 1.15rem; color: var(--texto); letter-spacing: -0.01em; }
-.popup-metro { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--texto); }
-.popup-metro b {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #E3001B;
-  color: #fff;
-  font-size: .7rem;
-  font-family: var(--font-titulos);
-}
-.mapa-oscuro .leaflet-bar {
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: var(--radio-sm);
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0,0,0,.5);
-}
-.mapa-oscuro .leaflet-bar a {
-  width: 34px;
-  height: 34px;
-  line-height: 32px;
-  background: rgba(20, 23, 25, .9);
-  color: var(--texto);
-  border-bottom-color: rgba(255,255,255,.08);
-  transition: background-color .15s, color .15s;
-}
-.mapa-oscuro .leaflet-bar a:hover, .mapa-oscuro .leaflet-bar a:focus-visible { background: var(--color-neon); color: #0E1012; }
-.mapa-oscuro .leaflet-control-attribution {
-  background: rgba(14, 16, 18, .7);
-  color: #7C847C;
-  font-size: .68rem;
-  border-top-left-radius: var(--radio-sm);
-}
-.mapa-oscuro .leaflet-control-attribution a { color: #A8B0A8; }
 
 @media (max-width: 1024px) {
   .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1212,7 +1124,6 @@ dialog[open] { animation: aparecer-dialogo var(--dur) var(--curva); }
     transform: none !important;
   }
   .cargando img { animation: none !important; }
-  .marcador-pulso { animation: none; }
   .piloto-pie { animation: none; }
 }
 

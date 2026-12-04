@@ -3,14 +3,13 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { CalendarCheck, DoorClosed, Globe, Inbox, LayoutDashboard, Menu, Tags, Ticket, Users, X } from "lucide-react";
 import Logo from "./Logo";
 import { useAuth } from "../context/AuthContext";
-import { apiGet } from "../api/api";
-import { IMG, ROLES, fechaIso, iniciales } from "../utils/datos";
+import { IMG, ROLES, iniciales } from "../utils/datos";
 
-// Nombre de cada sección para la barra de arriba ("Admin / Salas")
 const SECCIONES = {
   "/admin": "Dashboard",
   "/admin/tickets": "Todos los tickets",
   "/admin/salas": "Salas",
+  "/admin/salas/nueva": "Nueva sala",
   "/admin/reservas": "Reservas",
   "/admin/usuarios": "Usuarios",
   "/admin/categorias": "Categorías de tickets",
@@ -18,65 +17,32 @@ const SECCIONES = {
   "/soporte": "Mis tickets",
 };
 
-function horaMadrid() {
-  return new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
-}
-
-// Plantilla de los paneles de agente y administrador ("sala de control")
 export default function LayoutPanel() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [hora, setHora] = useState(horaMadrid());
-  const [contadores, setContadores] = useState({});
   const esAdmin = user.role === "admin";
 
   useEffect(() => {
     document.body.className = "tema-claro";
-    const intervalo = setInterval(() => setHora(horaMadrid()), 15000);
-    return () => clearInterval(intervalo);
   }, []);
 
-  // Al cambiar de página cerramos el menú del móvil
   useEffect(() => {
     setMenuAbierto(false);
   }, [pathname]);
-
-  // Numeritos del menú: tickets sin asignar, reservas por confirmar...
-  useEffect(() => {
-    async function cargarContadores() {
-      try {
-        const tickets = await apiGet("/tickets");
-        if (esAdmin) {
-          const reservas = await apiGet("/bookings");
-          setContadores({
-            tickets: tickets.filter((t) => t.agent_id === null && t.status !== "cerrado").length,
-            reservas: reservas.filter((r) => r.status === "pendiente" && r.starts_at.slice(0, 10) >= fechaIso()).length,
-          });
-        } else {
-          setContadores({
-            soporte: tickets.filter((t) => t.agent_id === user.id && ["abierto", "en_curso"].includes(t.status)).length,
-          });
-        }
-      } catch {
-        // si falla no pasa nada, solo no se ven los números
-      }
-    }
-    cargarContadores();
-  }, [pathname, esAdmin, user.id]);
 
   function cerrarSesion() {
     logout();
     navigate("/");
   }
 
-  const seccion = SECCIONES[pathname] || "Ticket";
+  let seccion = SECCIONES[pathname] || "Ticket";
+  if (pathname.endsWith("/editar")) seccion = "Editar sala";
 
-  const enlace = (to, Icono, texto, contador, end = false) => (
+  const enlace = (to, Icono, texto, end = false) => (
     <NavLink to={to} end={end}>
       <Icono /><span>{texto}</span>
-      {contador > 0 && <span className="contador-menu">{contador}</span>}
     </NavLink>
   );
 
@@ -93,15 +59,15 @@ export default function LayoutPanel() {
         <nav className="pila" style={{ gap: 4 }} aria-label="Panel">
           {esAdmin ? (
             <>
-              {enlace("/admin", LayoutDashboard, "Dashboard", 0, true)}
-              {enlace("/admin/tickets", Ticket, "Tickets", contadores.tickets)}
+              {enlace("/admin", LayoutDashboard, "Dashboard", true)}
+              {enlace("/admin/tickets", Ticket, "Tickets")}
               {enlace("/admin/salas", DoorClosed, "Salas")}
-              {enlace("/admin/reservas", CalendarCheck, "Reservas", contadores.reservas)}
+              {enlace("/admin/reservas", CalendarCheck, "Reservas")}
               {enlace("/admin/usuarios", Users, "Usuarios")}
               {enlace("/admin/categorias", Tags, "Categorías")}
             </>
           ) : (
-            enlace("/soporte", Inbox, "Mis tickets", contadores.soporte)
+            enlace("/soporte", Inbox, "Mis tickets")
           )}
         </nav>
         <div className="pie-menu">
@@ -125,7 +91,7 @@ export default function LayoutPanel() {
           <p className="ruta">
             <span>{esAdmin ? "Admin" : "Soporte"}</span><span aria-hidden="true">/</span><b>{seccion}</b>
           </p>
-          <p className="estado-sistema"><span className="piloto" aria-hidden="true"></span>Conectado<time>{hora}</time></p>
+          <p className="estado-sistema"><span className="piloto" aria-hidden="true"></span>Conectado</p>
         </div>
         <Outlet />
       </main>

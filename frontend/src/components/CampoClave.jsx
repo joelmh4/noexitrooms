@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 
-// Input de contraseña con el botón del ojo para verla
 export default function CampoClave({ id, value, onChange, autoComplete }) {
   const [ver, setVer] = useState(false);
 

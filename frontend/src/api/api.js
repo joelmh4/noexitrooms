@@ -1,10 +1,8 @@
-// Todas las peticiones a la API pasan por aquí.
 const API_LOCAL = "http://localhost:3000/api";
 const API_PUBLICA = "https://noexitrooms-api.onrender.com/api";
 
 const BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? API_LOCAL : API_PUBLICA);
 
-// La sesión (token + usuario) se guarda en localStorage
 const CLAVE_SESION = "nxr-sesion";
 
 export function leerSesion() {
@@ -20,7 +18,6 @@ export function guardarSesion(sesion) {
   else localStorage.removeItem(CLAVE_SESION);
 }
 
-// Función general: hace el fetch, añade el token y devuelve el JSON
 async function pedir(ruta, metodo = "GET", cuerpo) {
   const cabeceras = { "Content-Type": "application/json" };
   const sesion = leerSesion();
@@ -41,7 +38,6 @@ async function pedir(ruta, metodo = "GET", cuerpo) {
   const datos = texto ? JSON.parse(texto) : null;
   if (res.ok) return datos;
 
-  // Si el token ha caducado, cerramos la sesión
   if (res.status === 401 && sesion) guardarSesion(null);
 
   const campos = datos?.error?.campos;

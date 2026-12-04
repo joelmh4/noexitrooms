@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
+import Aviso from "../components/Aviso";
 import Campo from "../components/Campo";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { apiPut } from "../api/api";
 import { EMAIL_VALIDO, claveValida, iniciales } from "../utils/datos";
 
 export default function Perfil() {
   const { user, actualizarPerfil } = useAuth();
-  const mostrarToast = useToast();
+  const [mensaje, setMensaje] = useState(null);
 
   const [datos, setDatos] = useState({ name: user.name, email: user.email });
   const [erroresDatos, setErroresDatos] = useState({});
@@ -27,7 +27,7 @@ export default function Perfil() {
     if (Object.keys(nuevos).length > 0) return;
     try {
       await actualizarPerfil(datos.name, datos.email);
-      mostrarToast("ok", "Datos guardados.");
+      setMensaje({ tipo: "ok", texto: "Datos guardados." });
     } catch (err) {
       setErroresDatos({ email: err.message });
     }
@@ -44,7 +44,7 @@ export default function Perfil() {
     try {
       await apiPut("/users/me/password", { actual: claves.actual, nueva: claves.nueva });
       setClaves({ actual: "", nueva: "", repetir: "" });
-      mostrarToast("ok", "Contraseña cambiada.");
+      setMensaje({ tipo: "ok", texto: "Contraseña cambiada." });
     } catch (err) {
       setErroresClave({ actual: err.message });
     }
@@ -58,6 +58,7 @@ export default function Perfil() {
           <h1 style={{ fontSize: "2rem" }}>Mi perfil</h1>
         </div>
       </div>
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <div className="ficha" style={{ gap: 24, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
         <form className="tarjeta formulario" onSubmit={guardarDatos} noValidate>
           <h2 className="tarjeta-titulo">Datos personales</h2>

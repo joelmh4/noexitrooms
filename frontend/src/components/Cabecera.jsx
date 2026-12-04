@@ -8,25 +8,16 @@ import { INICIO_POR_ROL, iniciales } from "../utils/datos";
 export default function Cabecera({ oscuro }) {
   const { user } = useAuth();
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [desplazada, setDesplazada] = useState(false);
   const { pathname } = useLocation();
 
-  // Al cambiar de página se cierra el menú del móvil
   useEffect(() => {
     setMenuAbierto(false);
   }, [pathname]);
 
-  // Sombra en la cabecera cuando se baja un poco
-  useEffect(() => {
-    const revisar = () => setDesplazada(window.scrollY > 4);
-    window.addEventListener("scroll", revisar);
-    return () => window.removeEventListener("scroll", revisar);
-  }, []);
-
   return (
     <>
       <a className="solo-lectores" href="#contenido">Saltar al contenido</a>
-      <header className={"cabecera" + (desplazada ? " desplazada" : "")}>
+      <header className="cabecera">
         <div className="contenedor">
           <Logo oscuro={oscuro} />
           <button className="boton-menu" aria-expanded={menuAbierto} aria-controls="menu-principal" onClick={() => setMenuAbierto(!menuAbierto)}>

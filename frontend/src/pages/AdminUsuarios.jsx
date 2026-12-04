@@ -4,13 +4,12 @@ import Cargando from "../components/Cargando";
 import Confirmar from "../components/Confirmar";
 import { Pastilla } from "../components/Chips";
 import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
 import { apiGet, apiPatch } from "../api/api";
 import { ROLES, fecha, iniciales } from "../utils/datos";
 
 export default function AdminUsuarios() {
   const { user } = useAuth();
-  const mostrarToast = useToast();
+  const [mensaje, setMensaje] = useState(null);
   const [usuarios, setUsuarios] = useState(null);
   const [error, setError] = useState("");
   const [buscar, setBuscar] = useState("");
@@ -30,13 +29,13 @@ export default function AdminUsuarios() {
     cargar();
   }, []);
 
-  async function actualizar(u, cambios, mensaje) {
+  async function actualizar(u, cambios, texto) {
     try {
       await apiPatch("/users/" + u.id, cambios);
-      mostrarToast("ok", mensaje);
+      setMensaje({ tipo: "ok", texto: texto });
       cargar();
     } catch (err) {
-      mostrarToast("error", err.message);
+      setMensaje({ tipo: "error", texto: err.message });
     }
   }
 
@@ -77,6 +76,7 @@ export default function AdminUsuarios() {
         <h1 style={{ fontSize: "2rem" }}>Usuarios</h1>
         <span className="texto-suave" aria-live="polite">{visibles.length} usuarios</span>
       </div>
+      {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       <form className="fila" role="search" aria-label="Filtrar usuarios" onSubmit={(e) => e.preventDefault()}>
         <div className="campo" style={{ flex: 1, minWidth: 220 }}>
           <label className="solo-lectores" htmlFor="buscar">Buscar</label>

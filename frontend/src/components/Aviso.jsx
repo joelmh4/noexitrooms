@@ -1,4 +1,3 @@
-// Aviso estilo consola: [OK] [ERROR] [AVISO] [INFO]
 const ETIQUETAS = { ok: "OK", error: "ERROR", aviso: "AVISO", info: "INFO" };
 
 export default function Aviso({ tipo, children }) {

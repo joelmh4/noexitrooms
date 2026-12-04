@@ -21,6 +21,7 @@ import GestionTicket from "./pages/GestionTicket";
 import Admin from "./pages/Admin";
 import AdminTickets from "./pages/AdminTickets";
 import AdminSalas from "./pages/AdminSalas";
+import AdminSalaForm from "./pages/AdminSalaForm";
 import AdminReservas from "./pages/AdminReservas";
 import AdminUsuarios from "./pages/AdminUsuarios";
 import AdminCategorias from "./pages/AdminCategorias";
@@ -29,7 +30,6 @@ import NotFound from "./pages/NotFound";
 export default function App() {
   return (
     <Routes>
-      {/* Web pública */}
       <Route element={<LayoutPublico />}>
         <Route path="/" element={<Inicio />} />
         <Route path="/salas" element={<Salas />} />
@@ -43,7 +43,6 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
 
-      {/* Área del cliente */}
       <Route element={<ProtectedRoute roles={["cliente"]}><LayoutCliente /></ProtectedRoute>}>
         <Route path="/mis-tickets" element={<MisTickets />} />
         <Route path="/mis-tickets/:id" element={<Ticket />} />
@@ -51,18 +50,18 @@ export default function App() {
         <Route path="/perfil" element={<Perfil />} />
       </Route>
 
-      {/* Panel del agente */}
       <Route element={<ProtectedRoute roles={["agente", "admin"]}><LayoutPanel /></ProtectedRoute>}>
         <Route path="/soporte" element={<ProtectedRoute roles={["agente"]}><Soporte /></ProtectedRoute>} />
         <Route path="/soporte/:id" element={<GestionTicket />} />
       </Route>
 
-      {/* Panel del administrador */}
       <Route element={<ProtectedRoute roles={["admin"]}><LayoutPanel /></ProtectedRoute>}>
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/tickets" element={<AdminTickets />} />
         <Route path="/admin/nuevo-ticket" element={<NuevoTicket />} />
         <Route path="/admin/salas" element={<AdminSalas />} />
+        <Route path="/admin/salas/nueva" element={<AdminSalaForm />} />
+        <Route path="/admin/salas/:id/editar" element={<AdminSalaForm />} />
         <Route path="/admin/reservas" element={<AdminReservas />} />
         <Route path="/admin/usuarios" element={<AdminUsuarios />} />
         <Route path="/admin/categorias" element={<AdminCategorias />} />
