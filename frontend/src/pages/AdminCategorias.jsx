@@ -13,7 +13,7 @@ export default function AdminCategorias() {
   const [error, setError] = useState("");
   const [nombre, setNombre] = useState("");
   const [errorNombre, setErrorNombre] = useState("");
-  const [editando, setEditando] = useState(null); // id de la categoría que se está renombrando
+  const [editando, setEditando] = useState(null);
   const [nuevoNombre, setNuevoNombre] = useState("");
   const [errorRenombrar, setErrorRenombrar] = useState("");
 

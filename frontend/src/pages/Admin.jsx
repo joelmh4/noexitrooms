@@ -8,7 +8,6 @@ import { codigoTicket, fechaHora } from "../utils/datos";
 
 const URGENCIA = ["alta", "media", "baja"];
 
-// Tarjeta de arriba del dashboard (si tiene enlace es un <Link>)
 function Monitor({ titulo, valor, detalle, color, href, alerta }) {
   const dentro = (
     <>

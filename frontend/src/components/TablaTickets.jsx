@@ -2,7 +2,6 @@ import { Link, useNavigate } from "react-router";
 import { ChipEstado, ChipPrioridad } from "./Chips";
 import { codigoTicket, fechaHora } from "../utils/datos";
 
-// Tabla de tickets. "columnas" dice qué columnas se ven y "enlace" a dónde lleva cada fila.
 const CABECERAS = {
   codigo: "Código", asunto: "Asunto", cliente: "Cliente", agente: "Agente",
   estado: "Estado", prioridad: "Prioridad", fecha: "Actualizado",

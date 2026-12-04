@@ -5,7 +5,6 @@ import Logo from "./Logo";
 import { useAuth } from "../context/AuthContext";
 import { IMG, ROLES, iniciales } from "../utils/datos";
 
-// Nombre de cada sección para la barra de arriba ("Admin / Salas")
 const SECCIONES = {
   "/admin": "Dashboard",
   "/admin/tickets": "Todos los tickets",
@@ -18,7 +17,6 @@ const SECCIONES = {
   "/soporte": "Mis tickets",
 };
 
-// Plantilla de los paneles de agente y administrador ("sala de control")
 export default function LayoutPanel() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -30,7 +28,6 @@ export default function LayoutPanel() {
     document.body.className = "tema-claro";
   }, []);
 
-  // Al cambiar de página cerramos el menú del móvil
   useEffect(() => {
     setMenuAbierto(false);
   }, [pathname]);

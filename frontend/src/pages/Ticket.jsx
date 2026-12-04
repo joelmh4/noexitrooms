@@ -9,7 +9,6 @@ import { ChipEstado, ChipPrioridad } from "../components/Chips";
 import { apiGet, apiPatch, apiPost } from "../api/api";
 import { codigoTicket, fechaHora } from "../utils/datos";
 
-// Ticket visto por el cliente
 export default function Ticket() {
   const { id } = useParams();
   const location = useLocation();

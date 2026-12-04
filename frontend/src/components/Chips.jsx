@@ -4,7 +4,6 @@ export function ChipEstado({ estado }) {
   return <span className={"estado estado-" + estado}>{ESTADOS[estado] || estado}</span>;
 }
 
-// La prioridad se pinta como las barras de cobertura del móvil
 export function ChipPrioridad({ prioridad }) {
   return (
     <span className={"prioridad prioridad-" + prioridad}>

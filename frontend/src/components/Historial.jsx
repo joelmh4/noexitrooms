@@ -1,6 +1,5 @@
 import { ESTADOS, fechaHora } from "../utils/datos";
 
-// Mezcla los mensajes y los cambios de estado del ticket, ordenados por fecha
 export default function Historial({ ticket, verInternas }) {
   const elementos = [
     ...ticket.mensajes.map((m) => ({ tipo: "mensaje", fecha: m.created_at, dato: m })),

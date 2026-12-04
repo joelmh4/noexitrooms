@@ -10,7 +10,6 @@ export default function Cabecera({ oscuro }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const { pathname } = useLocation();
 
-  // Al cambiar de página se cierra el menú del móvil
   useEffect(() => {
     setMenuAbierto(false);
   }, [pathname]);

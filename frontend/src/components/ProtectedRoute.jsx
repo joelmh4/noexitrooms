@@ -5,7 +5,6 @@ import Cabecera from "./Cabecera";
 import Pie from "./Pie";
 import { INICIO_POR_ROL } from "../utils/datos";
 
-// Si no hay sesión, al login. Si el rol no puede entrar, un aviso.
 export default function ProtectedRoute({ roles, children }) {
   const { user } = useAuth();
   const location = useLocation();

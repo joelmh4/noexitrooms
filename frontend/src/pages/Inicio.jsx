@@ -32,7 +32,6 @@ export default function Inicio() {
       .finally(() => setCargando(false));
   }, []);
 
-  // Cuenta atrás de la portada
   useEffect(() => {
     const intervalo = setInterval(() => {
       setSegundos((s) => (s > 0 ? s - 1 : 60 * 60));
@@ -43,7 +42,6 @@ export default function Inicio() {
   const minutos = String(Math.floor(segundos / 60)).padStart(2, "0");
   const segs = String(segundos % 60).padStart(2, "0");
 
-  // Sala recomendada según la palanca: la de dificultad más parecida
   const recomendada = [...salas].sort(
     (a, b) => Math.abs(a.difficulty - miedo) - Math.abs(b.difficulty - miedo) || b.difficulty - a.difficulty
   )[0];

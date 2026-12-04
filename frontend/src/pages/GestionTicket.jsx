@@ -9,7 +9,6 @@ import { useAuth } from "../context/AuthContext";
 import { apiGet, apiPatch, apiPost } from "../api/api";
 import { ESTADOS, PRIORIDADES, codigoTicket, fechaHora, iniciales } from "../utils/datos";
 
-// Ticket visto por el agente o el admin: responder, notas internas, estado, prioridad y asignar
 export default function GestionTicket() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -38,13 +37,11 @@ export default function GestionTicket() {
 
   useEffect(() => {
     cargar();
-    // Solo el admin puede ver la lista de agentes para asignar
     if (esAdmin) {
       apiGet("/users?role=agente").then((lista) => setAgentes(lista.filter((u) => u.is_active)));
     }
   }, [id]);
 
-  // Guarda un cambio, avisa y vuelve a cargar el ticket
   async function guardar(peticion, texto) {
     try {
       await peticion();
@@ -83,7 +80,6 @@ export default function GestionTicket() {
   if (!ticket) return <Cargando texto="Cargando ticket…" />;
 
   const t = ticket;
-  // El agente no puede cerrar tickets (solo el admin o el cliente)
   const estados = Object.entries(ESTADOS).filter(([valor]) => esAdmin || valor !== "cerrado" || t.status === "cerrado");
 
   return (

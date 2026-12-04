@@ -6,7 +6,6 @@ import Pie from "./Pie";
 import { useAuth } from "../context/AuthContext";
 import { IMG, iniciales } from "../utils/datos";
 
-// Plantilla del área de cliente: menú a la izquierda y la página a la derecha (fondo claro)
 export default function LayoutCliente() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();

@@ -11,7 +11,6 @@ const SALA_VACIA = {
   price_per_person: "", min_age: 0, description: "", challenges: "", is_active: true,
 };
 
-// Sirve para /admin/salas/nueva y para /admin/salas/:id/editar
 export default function AdminSalaForm() {
   const { id } = useParams();
   const navigate = useNavigate();

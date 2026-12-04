@@ -20,7 +20,6 @@ export default function Registro() {
     document.title = "Crear cuenta · NoExitRooms";
   }, []);
 
-  // Un solo onChange para todos los campos del formulario
   function cambiar(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
@@ -40,7 +39,6 @@ export default function Registro() {
 
     try {
       const usuario = await registro(form.name, form.email, form.password);
-      // El mensaje se muestra en la página siguiente (como en el proyecto de clase)
       navigate("/mis-tickets", { state: { mensaje: `Cuenta creada. ¡Bienvenido/a, ${usuario.name.split(" ")[0]}!` } });
     } catch (err) {
       if (err.status === 409) setErrores({ email: err.message });

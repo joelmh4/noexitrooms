@@ -5,7 +5,6 @@ import Campo from "../components/Campo";
 import { useAuth } from "../context/AuthContext";
 import { apiGet, apiPost } from "../api/api";
 
-// La usan el cliente (/nuevo-ticket) y el admin (/admin/nuevo-ticket)
 export default function NuevoTicket() {
   const { user } = useAuth();
   const [mensaje, setMensaje] = useState(null);
@@ -26,7 +25,6 @@ export default function NuevoTicket() {
         setCategorias(cats);
         setSalas(rooms);
 
-        // Rellenamos el formulario si venimos de una sala, del bono de la portada o de "bonos regalo"
         const categoria = (inicio) => cats.find((c) => c.name.startsWith(inicio))?.id || "";
         const desdeSala = rooms.find((s) => s.slug === params.get("sala"));
         if (desdeSala) {

@@ -1,6 +1,5 @@
 import { IMG } from "../utils/datos";
 
-// Las tres fotos de la galería de cada sala
 export default function Galeria({ sala }) {
   const fotos = [1, 2, 3];
 

@@ -12,7 +12,6 @@ export default function Salas() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
-  // Filtros
   const [buscar, setBuscar] = useState("");
   const [temas, setTemas] = useState(params.get("tema") ? [params.get("tema")] : []);
   const [dificultad, setDificultad] = useState("");

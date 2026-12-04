@@ -9,7 +9,6 @@ import "./css/sala.css";
 import "./css/equipo.css";
 import "./css/panel.css";
 
-// basename: en GitHub Pages la web cuelga de /noexitrooms/
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>

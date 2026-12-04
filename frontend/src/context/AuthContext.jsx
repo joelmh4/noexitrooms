@@ -5,7 +5,6 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
-  // Al cargar la página miramos si ya había una sesión guardada
   const [user, setUser] = useState(() => leerSesion()?.usuario || null);
 
   const login = async (email, password) => {

@@ -6,7 +6,6 @@ import { useAuth } from "../context/AuthContext";
 import { apiGet, apiPost } from "../api/api";
 import { fechaIso, precio } from "../utils/datos";
 
-// Formulario de la ficha de la sala para reservar día y hora
 export default function Reserva({ sala }) {
   const { user } = useAuth();
   const hoy = fechaIso();
@@ -17,7 +16,6 @@ export default function Reserva({ sala }) {
   const [mensaje, setMensaje] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
-  // Cada vez que cambia el día pedimos las horas libres de ese día
   async function cargarHoras() {
     try {
       const dias = await apiGet(`/rooms/${sala.id}/slots?from=${fecha}&days=1`);

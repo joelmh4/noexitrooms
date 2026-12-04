@@ -7,7 +7,6 @@ import TablaTickets from "../components/TablaTickets";
 import { apiGet } from "../api/api";
 import { ESTADOS, PRIORIDADES, codigoTicket } from "../utils/datos";
 
-// Lista de clientes o agentes sin repetir, ordenada por nombre
 function sinRepetir(personas) {
   const mapa = {};
   personas.forEach((p) => (mapa[p.id] = p));
