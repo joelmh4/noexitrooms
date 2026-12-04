@@ -92,7 +92,7 @@
   </header>
 
   <div class="raiz">
-    <div class="pagina"><b>Inicio</b><code>index.html</code></div>
+    <div class="pagina"><b>Inicio</b><code>/</code></div>
   </div>
   <div class="tronco"></div>
 
@@ -101,33 +101,33 @@
       <h2>Web pública<span>Cualquier visitante</span></h2>
       <ul>
         <li>
-          <div class="pagina"><b>Salas</b><code>salas.html</code></div>
-          <ul><li><div class="pagina"><b>Ficha de sala</b><code>sala.html?slug=…</code></div></li></ul>
+          <div class="pagina"><b>Salas</b><code>/salas</code></div>
+          <ul><li><div class="pagina"><b>Ficha de sala</b><code>/salas/:slug</code></div></li></ul>
         </li>
-        <li><div class="pagina"><b>Sobre nosotros</b><code>sobre-nosotros.html</code></div></li>
-        <li><div class="pagina"><b>Ayuda / FAQ</b><code>ayuda.html</code></div></li>
-        <li><div class="pagina"><b>Contacto</b><code>contacto.html</code></div></li>
-        <li><div class="pagina"><b>Página no encontrada</b><code>404.html</code></div></li>
+        <li><div class="pagina"><b>Sobre nosotros</b><code>/sobre-nosotros</code></div></li>
+        <li><div class="pagina"><b>Ayuda / FAQ</b><code>/ayuda</code></div></li>
+        <li><div class="pagina"><b>Contacto</b><code>/contacto</code></div></li>
+        <li><div class="pagina"><b>Página no encontrada</b><code>* (cualquier otra)</code></div></li>
       </ul>
     </div>
 
     <div class="zona acceso">
       <h2>Acceso<span>Sin sesión</span></h2>
       <ul>
-        <li><div class="pagina"><b>Iniciar sesión</b><code>login.html</code></div></li>
-        <li><div class="pagina"><b>Crear cuenta</b><code>registro.html</code></div></li>
+        <li><div class="pagina"><b>Iniciar sesión</b><code>/login</code></div></li>
+        <li><div class="pagina"><b>Crear cuenta</b><code>/registro</code></div></li>
       </ul>
     </div>
 
     <div class="zona cliente">
       <h2>Área del cliente<span>Rol cliente</span></h2>
       <ul>
-        <li><div class="pagina"><b>Mi perfil</b><code>perfil.html</code></div></li>
+        <li><div class="pagina"><b>Mi perfil</b><code>/perfil</code></div></li>
         <li>
-          <div class="pagina"><b>Mis tickets</b><code>mis-tickets.html</code></div>
+          <div class="pagina"><b>Mis tickets</b><code>/mis-tickets</code></div>
           <ul>
-            <li><div class="pagina"><b>Nuevo ticket</b><code>nuevo-ticket.html</code></div></li>
-            <li><div class="pagina"><b>Detalle del ticket</b><code>ticket.html?id=…</code></div></li>
+            <li><div class="pagina"><b>Nuevo ticket</b><code>/nuevo-ticket</code></div></li>
+            <li><div class="pagina"><b>Detalle del ticket</b><code>/mis-tickets/:id</code></div></li>
           </ul>
         </li>
       </ul>
@@ -137,8 +137,8 @@
       <h2>Soporte<span>Rol agente (y admin)</span></h2>
       <ul>
         <li>
-          <div class="pagina"><b>Mis tickets asignados</b><code>soporte.html</code></div>
-          <ul><li><div class="pagina"><b>Gestión del ticket</b><code>soporte-ticket.html?id=…</code></div></li></ul>
+          <div class="pagina"><b>Mis tickets asignados</b><code>/soporte</code></div>
+          <ul><li><div class="pagina"><b>Gestión del ticket</b><code>/soporte/:id</code></div></li></ul>
         </li>
       </ul>
     </div>
@@ -147,13 +147,13 @@
       <h2>Administración<span>Rol admin</span></h2>
       <ul>
         <li>
-          <div class="pagina"><b>Dashboard</b><code>admin.html</code></div>
+          <div class="pagina"><b>Dashboard</b><code>/admin</code></div>
           <ul>
-            <li><div class="pagina"><b>Todos los tickets</b><code>admin-tickets.html</code></div></li>
-            <li><div class="pagina"><b>Salas (CRUD)</b><code>admin-salas.html</code></div></li>
-            <li><div class="pagina"><b>Reservas</b><code>admin-reservas.html</code></div></li>
-            <li><div class="pagina"><b>Usuarios y roles</b><code>admin-usuarios.html</code></div></li>
-            <li><div class="pagina"><b>Categorías</b><code>admin-categorias.html</code></div></li>
+            <li><div class="pagina"><b>Todos los tickets</b><code>/admin/tickets</code></div></li>
+            <li><div class="pagina"><b>Salas (CRUD)</b><code>/admin/salas</code></div></li>
+            <li><div class="pagina"><b>Reservas</b><code>/admin/reservas</code></div></li>
+            <li><div class="pagina"><b>Usuarios y roles</b><code>/admin/usuarios</code></div></li>
+            <li><div class="pagina"><b>Categorías</b><code>/admin/categorias</code></div></li>
           </ul>
         </li>
       </ul>
@@ -170,7 +170,7 @@
 
   <ul class="notas">
     <li>Todas las páginas comparten el menú de arriba y el pie. El menú enseña "Mis tickets", "Soporte" o "Administración" según el rol.</li>
-    <li>El admin también puede abrir la gestión de cualquier ticket (<code>soporte-ticket.html</code>) desde "Todos los tickets".</li>
+    <li>El admin también puede abrir la gestión de cualquier ticket (<code>/soporte/:id</code>) desde "Todos los tickets".</li>
     <li>Si un cliente abre una página de otra zona o cambia el id de la URL, la API responde 403 o 404 y la página lo muestra.</li>
     <li>La documentación de la API no es una página de la web: la sirve el backend en <code>/api/docs</code>.</li>
   </ul>

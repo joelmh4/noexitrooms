@@ -38,7 +38,7 @@ Los tickets siguen el ciclo Abierto → En curso → Pendiente del cliente → R
 ## Arquitectura
 
 ```
-Navegador ──► Web (HTML, CSS y JS) ──fetch + JWT──► API REST (Node, Express) ──► MongoDB
+Navegador ──► Web (React + Vite) ──fetch + JWT──► API REST (Node, Express) ──► MongoDB
               GitHub Pages                          Render                       Atlas
 ```
 
@@ -46,7 +46,7 @@ El frontend nunca habla con la base de datos: todo pasa por la API, que comprueb
 
 | Carpeta | Qué hay |
 | --- | --- |
-| [`frontend/`](frontend) | Web en HTML, CSS y JavaScript sin frameworks. Todas las páginas piden los datos a la API desde `js/api.js`. |
+| [`frontend/`](frontend) | Web en React + Vite (componentes, React Router y Context, como en clase). Todas las páginas piden los datos a la API desde `src/api/api.js`. |
 | [`backend/`](backend) | API REST en Express con Mongoose sobre MongoDB (modelos, controladores, rutas y middleware, como el ejemplo de clase), documentación Swagger y 40 pruebas automáticas. |
 | [`docs/`](docs) | Ficha inicial, mapa de páginas, guía de estilo, wireframes, modelo de datos, permisos, casos de prueba, capturas y guía de despliegue. |
 
@@ -54,7 +54,6 @@ El frontend nunca habla con la base de datos: todo pasa por la API, que comprueb
 
 - Node 20 o posterior
 - MongoDB 7 u 8 (en local, o una base de datos gratuita de MongoDB Atlas)
-- Un navegador y cualquier servidor estático (por ejemplo, la extensión Live Server de VS Code)
 
 ## Instalación en local
 
@@ -69,7 +68,7 @@ El frontend nunca habla con la base de datos: todo pasa por la API, que comprueb
    npm run dev              # API en http://localhost:3000/api
    ```
 
-3. En `frontend/`, `npm install` y `npm start`: abre la web en http://localhost:5173 (también vale Live Server). Cuando la web se abre en `localhost` o `127.0.0.1`, usa sola la API local; publicada, usa la de Render.
+3. En `frontend/`, `npm install` y `npm run dev`: abre la web en http://localhost:5173. En desarrollo usa la API local; la versión publicada usa la de Render (se puede cambiar con `VITE_API_URL`, ver [`frontend/README.md`](frontend/README.md)).
 
 ## Comandos del backend
 
